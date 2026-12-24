@@ -3,9 +3,9 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'lift-toolkit-shell:' + SCOPE + ':';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const ASSETS = [
-  'index.html', 'manifest.json', 'pwa.js',
+  'index.html', 'manifest.json', 'pwa.js', 'coach.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png'
 ].map(path => new URL(path, SCOPE).href);
