@@ -23,7 +23,7 @@ const LIFT_PAGE_FEATURE={inventory:'inventory',statements:'statements',health:'s
 const LIFT_MARGIN_DEFAULT=5;
 const LIFT_REVENUE_DROP=20;
 const LIFT_UNIT_COST_UP=10;
-const LIFT_COACH_VERSION='2.0';
+const LIFT_COACH_VERSION='3.0';
 const liftHasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 
 function liftModules(work){
@@ -132,7 +132,7 @@ function liftGoConcept(id){
   if(el){el.open=true;el.scrollIntoView({block:'start',behavior:'smooth'});}
 }
 function liftConceptButtons(c){
-  return c.tools.map(page=>btn('Open '+names[page].toLowerCase(),"go('"+page+"')")).join(' ');
+  return wsButton(c.id)+c.tools.map(page=>btn('Open '+names[page].toLowerCase(),"go('"+page+"')")).join(' ');
 }
 function liftCurriculum(){
   return '<section class="panel" style="margin-top:1rem"><h2>Apply your LIFT lessons</h2><p>Use these short frameworks with your own business. The tools are available even when hidden from your menu.</p>'+
@@ -254,6 +254,7 @@ function liftFindings(work,m,asOf=today()){
     make('campaign-loss','A recorded promotion is worth reviewing',x.c.name+' has recorded campaign revenue '+fmt(x.c.revenue)+', product costs '+fmt(x.c.cost)+' and advertising '+fmt(x.c.spend)+'. Result before overhead: '+fmt(x.result)+'. Campaign dates are not tracked.','A promotion can attract customers but leave less money after its attributed costs. Check attribution and possible repeat purchases.',
       ['Which stage of the funnel is weakest?','Could you test a different channel or message with a small budget?'],'funnel',[['Review marketing tracker','marketing']],3);
   }
+  rvUnitAlert(work,p,now,rows,make);
   return out.sort((a,b)=>a.priority-b.priority||(a.positive?1:0)-(b.positive?1:0));
 }
 function liftIsReviewed(work,a){return liftCoachConfig(work).reviewed.includes(a.key)}
@@ -282,18 +283,18 @@ function liftAlertCard(a){
   const c=liftConcept(a.concept),reviewed=liftIsReviewed(w,a);
   return '<section class="panel lift-alert" id="lift-alert-'+a.key.replace(':','-')+'" tabindex="-1"><div class="panelhead"><h2>'+esc(a.title)+'</h2><small>'+ (reviewed?'Reviewed':a.positive?'Positive development':a.priority===0?'Plan ahead':'Worth investigating')+'</small></div>'+
     '<p><strong>'+esc(a.evidence)+'</strong></p><p>'+esc(a.description)+'</p>'+
-    '<h3>Questions to explore</h3><ul>'+a.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+
-    '<div class="note"><b>From your LIFT lessons: '+esc(c.name)+'</b><p>'+esc(c.what)+'</p></div>'+
-    '<div class="actions">'+a.actions.map(([label,page])=>btn(label,"go('"+page+"')")).join(' ')+btn('Read lesson',"liftGoConcept('"+c.id+"')")+
+    rvInsightButton(a)+'<h3>Questions to explore</h3><ul>'+a.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+
+    '<details class="coach-lesson"><summary>'+esc(c.name)+'</summary><p>'+esc(c.what)+'</p></details>'+
+    '<div class="actions">'+a.actions.map(([label,page])=>btn(label,"go('"+page+"')")).join(' ')+btn('Read lesson',"liftGoConcept('"+c.id+"')")+wsButton(c.id)+
     '<button class="btn '+(reviewed?'':'primary')+'" onclick="liftSetReviewed('+eArg(a.key)+','+(!reviewed)+')">'+(reviewed?'Reopen insight':'Mark reviewed')+'</button></div></section>';
 }
 function liftCoachView(){
   const list=liftFindings(w,month),pending=list.filter(a=>!liftIsReviewed(w,a)),reviewed=list.filter(a=>liftIsReviewed(w,a));
   const p=liftPeriods(w,month);
   const notes=p&&p.comparisonReady?'Trend checks use comparable periods: '+p.comparisonText+'.':'Trend checks need two comparable periods. A current month needs at least seven elapsed days; an opening partial month is not a baseline.';
-  return head('Business Coach','Use your records to ask better questions, not to grade your business.',monthPick()+btn('Adjust alerts','liftOpenCoachSettings()'))+
-    '<p class="note">'+esc(notes)+' Findings rely on the information you entered. Verify that transactions and all relevant costs are complete. Alerts are calculated on this device, not sent as push notifications.</p>'+
-    (pending.length?'<div class="grid2">'+pending.map(liftAlertCard).join('')+'</div>':'<section class="panel"><h2>'+esc(reviewed.length?'You have reviewed the current insights':'No current insight to review')+'</h2><p>Continue recording transactions and costs. If you have only recently started, this is normal. You can explore the LIFT lessons at any time.</p>'+btn('Open Activity',"go('activity')")+' '+btn('Explore LIFT lessons',"go('guide')")+'</section>')+
+  return head('Business Coach','Review a change, check the records and choose a next step.',monthPick()+btn('Adjust alerts','liftOpenCoachSettings()'))+
+    '<details class="coach-method"><summary>How these checks work</summary><p>'+esc(notes)+' Findings rely on your entries. Check for missing sales and costs. Alerts appear inside the app on this device.</p></details>'+
+    (pending.length?'<div class="grid2 coach-grid">'+pending.map(liftAlertCard).join('')+'</div>':'<section class="panel"><h2>'+esc(reviewed.length?'You have reviewed the current insights':'No current insight to review')+'</h2><p>Continue recording transactions and costs. If you have only recently started, this is normal. You can explore the LIFT lessons at any time.</p>'+btn('Open Activity',"go('activity')")+' '+btn('Explore LIFT lessons',"go('guide')")+'</section>')+
     (reviewed.length?'<details class="panel" style="margin-top:1rem"><summary>Reviewed insights ('+reviewed.length+')</summary><div class="grid2">'+reviewed.map(liftAlertCard).join('')+'</div></details>':'');
 }
 // Show a new significant finding after saving an activity. Dashboard also

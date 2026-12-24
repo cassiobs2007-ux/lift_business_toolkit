@@ -1,113 +1,77 @@
-# LIFT Business Toolkit — version 2.0
+# LIFT Business Toolkit 3.0
 
-Offline-first business records, decision tools and LIFT learning resources.
-The original ledger, calculators, data keys and JSON backup format are intact.
+An offline-first bookkeeping and learning app for small businesses. The original
+ledger, workspace keys, app address, manifest identity and v1 JSON envelope stay
+the same. Keep using the same browser or installed app. Nothing needs to be
+uploaded to use the toolkit.
 
-## What's new
+## Updating an installed copy
 
-- Toolkit presets: Essential (sales, costs, cash and Coach), Business
-  (adds stock, credit, pricing, break-even and marketing), Complete (all nine
-  optional modules), and custom individual module combinations. Configure
-  through Settings & data > Customize features. The original demo and existing
-  businesses stay Complete unless the owner selects another preset.
-- All historic activity, products, balances and plans remain accessible;
-  hiding a tool is not a deletion. The Guide and Coach can open a hidden tool.
-  Essential's new untracked sales use an amount rather than quantity/price;
-  previously tracked products and transactions retain the original fields and
-  credit/part-payment fields remain accessible.
-- Business Coach: compares completed months or equal elapsed days (minimum
-  seven days for a partial month). A prior period must start on or after the
-  business opening date. Margin alerts require recorded sales and costs in
-  both periods. Default margin threshold is 5 percentage points (adjustable),
-  revenue decline 20%, recorded unit cost increase 10%; cost-pressure checks
-  look for 15% cost growth and at least 10 points faster growth than revenue.
-  Cash, due bills, stock, forecast and campaign insights use their own
-  available evidence. Undated campaigns are clearly labeled.
-- Each finding explains the observed change, asks questions rather than
-  making unsupported diagnoses, connects to a LIFT lesson, and provides
-  actionable links. New priority findings after a saved activity show an
-  in-app message. Review state and preferences are stored locally in the
-  business backup. There are no server-based or background push notifications.
-- Guide & glossary contains thirteen short lessons based on LIFT class
-  concepts, along with practical exercises. Interactive strategy worksheets
-  and business goals/monthly reviews are future work. Automatic sales-vs-
-  break-even alerts need an explicit product/volume plan and are not yet
-  implemented.
-- Untracked stock can distort recorded earnings and margin. The dashboard and
-  advanced reports flag that limitation instead of implying that cash-book
-  results are necessarily actual profit.
+1. Export a JSON backup in **Settings & data**. Keep real business records private.
+2. Open LIFT online to let it fetch the update. If the old layout is still
+   visible, finish any open entries, close the app and reopen it while connected.
+3. The header shows **v3.0**. Tap it for offline status and **Check for updates**.
+   New files activate after the full shell downloads. An already open page
+   keeps its current form and code until a reload. Choose **Apply update** when
+   ready if the app offers it. Never clear site data to update the app.
+4. Confirm the balances and test again in airplane mode on your own device.
 
-## Updating an installed v1 app
+## A first walkthrough
 
-Keep the same URL and storage. Back up your records in Settings & data.
-Open LIFT while online so the new service worker can download the updated
-files. Close all LIFT windows/tabs, then reopen while online. Settings & data
-should show App version 2.0. The service worker update never deletes the
-localStorage records. An old cached version can remain active until its
-windows have closed. After updating, confirm your records, check the new
-version and test airplane mode again.
+- In the demo, open **Monthly review**. Its target amounts are illustrative
+  until edited. New live businesses have no targets. Leave out any goal you
+  do not want. Use **Plan next month** to copy targets into a new month.
+- Open **Margin changes**, select a cost and experiment with the amount. Each
+  category's impact equals its previous share of sales minus its current share,
+  in percentage points. Impacts add to the margin change before rounding. A
+  change is evidence to investigate, not proof of a specific cause.
+- Under **What if?**, adjust sales and cost totals independently. Selecting
+  a tracked product uses average selling price, weighted stock cost per unit and
+  units sold. Other products and expenses are held fixed. These tests create no
+  transactions or predictions of demand. Current comparisons use equal elapsed
+  days with a minimum of seven and a full prior baseline. Monthly results use
+  entries through today, even when the comparison has fewer days.
+- Try **Check cash count**. Count business cash, the bank balance and mobile
+  money as of a chosen day. Differences never create adjustments. Save a note
+  and a follow-up step. A date appears in LIFT only. No push messages are sent.
+- One product plan per month can be linked from Break-even or the review.
+  Only units sold for that product count. Assign a realistic share of fixed
+  costs and include variable costs besides inventory. With comparable records,
+  the Coach can flag a completed month below the planned break-even volume.
+- **Guide & glossary** contains eight reusable worksheets per workspace.
+  Save partial answers, optionally send an action to the monthly review, or
+  export the worksheets and reviews as CSV. A JSON backup contains all of these.
+- Essential keeps everyday records simple. Business enables stock, credit,
+  pricing, break-even and marketing. Complete enables all nine optional tools.
+  Customize these in Settings without deleting records. Guide and Coach can
+  also open hidden tools on demand.
 
-## Publish for testing
+## Data and privacy
 
-1. Extract the ZIP. Use the files inside its directory, preserving the icons/
-   folder and all filenames. Do not open index.html from Downloads as the
-   installation method: browser security rules prevent service workers on
-   file:// URLs.
-2. On GitHub, create a new public repository (for example lift-business-toolkit).
-   Upload index.html, manifest.json, pwa.js, coach.js, sw.js, and the complete icons/
-   folder at its root. The README and .nojekyll can also be uploaded. Never
-   upload a business JSON backup or any real student records.
-3. Open the repository's Settings > Pages. Select Deploy from a branch,
-   choose the main branch and /(root), and save. Wait until GitHub shows the
-   published HTTPS URL. Copy that URL to your phone.
-4. Open the URL in Chrome (Android) or Safari (iPhone). Visit Settings & data
-   inside LIFT and wait for "Ready to use offline on this device."
-5. In Android Chrome use Install app / Add to Home screen. In iPhone Safari
-   open the Share or Page menu, select Add to Home Screen, and enable Open
-   as Web App if offered. Follow the prompts.
-6. Open the installed icon while online, confirm offline readiness in the
-   installed app itself, and then disconnect all internet connections. Reopen
-   it, create a test business, record a sale, close it fully, reopen and verify
-   the data. Test each actual phone before relying on it.
+Records stay in localStorage without encryption. Other people using the same
+browser profile can see them. A new browser, a different URL, a separate
+installation, clearing storage or losing the device can make records inaccessible.
+Export a private JSON backup regularly, especially before changing devices.
+Restore it in the matching workspace (demo or business) and verify your data.
+CSV exports are for analysis and do not contain a complete backup. No cloud
+sync or automated backup is provided. The host can see normal web requests.
+Do not enter payment credentials. Untracked inventory and missing costs can
+distort recorded profit and margin.
 
-## Existing records and privacy
+## Release and testing
 
-A local HTML file and a hosted app have different storage locations; an
-installation may also have a separate browser storage context. Export a JSON
-backup from the existing toolkit, then import it from Settings & data in the
-installed app. Confirm the balances. Repeat for each workspace you need.
-CSV is for inspection, not a complete restore.
+Serve the repository root with HTTPS and preserve the complete icons folder.
+For development use `python -m http.server 8000` and `http://localhost:8000/`.
+A downloaded HTML file alone cannot install the offline service worker.
 
-Backups contain readable business data. Treat them as private. Keep a
-separate copy (ideally on a second device or other secure location) and
-export regularly. Browser storage may be erased, the device may be lost, and
-some devices may limit storage. This first conversion intentionally retains the
-existing localStorage data model; it does not provide encryption or cloud sync.
-The host can receive normal website access information such as an IP address.
+1. Update the release in `sw.js` and `LIFT_COACH_VERSION` in `coach.js` before
+   publishing any code change. Use a fresh cache version for each release.
+2. Run `node tests/refresh-shell.mjs` after edits. This regenerates the integrity
+   checks for all cached files. Mismatched files prevent a partial update.
+3. Run `node tests/review.mjs`. These are Node checks with simulated storage
+   and UI. They include a demo margin reconciliation, financial scenarios,
+   unit plans, notes, worksheet persistence and file integrity.
+4. Publish all files together to the Pages branch. Test the live upgrade from
+   an earlier version, offline readiness, entry, review and a backup restore on
+   the target devices. Never commit business data to the public repository.
 
-## Updating the app later
-
-Keep the same HTTPS URL and app scope. Do not remove or rename the app.
-Before deploying, test the new files and update the cache version in sw.js
-(e.g., v2 to v3). Existing installations acquire updates when online; an
-updated worker waits for older app windows to close before taking over.
-Back up financial records before installing a new release. Do not clear
-browser/site data in order to update. Always test a restore and offline launch.
-
-## Local desktop testing (optional)
-
-From the extracted directory, run `python -m http.server 8000` and open
-http://localhost:8000/ in Chrome. Localhost is a browser exception to the HTTPS
-requirement. A phone opening a computer's plain HTTP LAN address is NOT
-equivalent. Hosting over HTTPS is recommended for testing on phones.
-
-## Release verification
-
-20 Node test groups passed: accounting engine identity, 14 page render
-smoke tests using a DOM/storage stub, feature switches and stored preferences,
-legacy backup compatibility, simplified/new and historical credit sales, basic
-financial calculations, reviewed insights, threshold changes, equal elapsed
-day comparisons, missing-data handling and dated bills. The service worker
-was separately checked using a real local HTTP server and simulated browser
-Cache Storage, including all eight required files after server shutdown.
-These tests do not replace actual device installation/offline testing.
