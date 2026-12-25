@@ -1,9 +1,28 @@
-# LIFT Business Toolkit 4.1
+# LIFT Business Toolkit 4.2
 
 An offline-first bookkeeping and learning app for small businesses. The original
 ledger, workspace keys, app address, manifest identity and v1 JSON envelope stay
 the same. Keep using the same browser or installed app. Nothing needs to be
 uploaded to use the toolkit.
+
+## Editing and restarting in 4.2
+
+- On **Overview**, tap **Edit profile** next to the business name, or open
+  **Settings & data → Edit business profile**. Edit the name, business type,
+  what you sell, country, currency label or goal. Changing the currency label
+  leaves the amounts as entered. Use **Edit opening balances** separately to
+  correct the opening date, stock or amounts. Demo edits affect only the demo.
+- Open **Settings & data → Restart LIFT**. **Restart and keep records**
+  reopens the welcome screen. Choose **Open my business** to resume. If
+  changes only exist in memory, LIFT shows the welcome screen in the same
+  session. Export those changes before closing the app.
+- **Reset all LIFT data** opens a separate confirmation. Even from the demo
+  this option includes the real business in this browser. Download the
+  backups you need and check that you have them. Tick the acknowledgement
+  and select **Delete all data and restart** only to start fresh. This
+  removes both workspaces and resets language and startup preferences.
+  The installed app, offline files and previously downloaded backups remain.
+  **Reset workspace** continues to affect only the current workspace.
 
 ## First launch in 4.1
 
@@ -41,7 +60,7 @@ up a second business or overwrite the first one.
 1. Export a JSON backup in **Settings & data**. Keep real business records private.
 2. Open LIFT online to let it fetch the update. If the old layout is still
    visible, finish any open entries, close the app and reopen it while connected.
-3. The header shows **v4.1**. Tap it for offline status and **Check for updates**.
+3. The header shows **v4.2**. Tap it for offline status and **Check for updates**.
    New files activate after the full shell downloads. An already open page
    keeps its current form and code until a reload. Choose **Apply update** when
    ready if the app offers it. Never clear site data to update the app.
@@ -99,9 +118,9 @@ A downloaded HTML file alone cannot install the offline service worker.
    publishing any code change. Use a fresh cache version for each release.
 2. Run `node tests/refresh-shell.mjs` after edits. This regenerates the integrity
    checks for all cached files. Mismatched files prevent a partial update.
-3. Run `node tests/review.mjs`. These are Node checks with simulated storage
-   and UI. They include a demo margin reconciliation, financial scenarios,
-   unit plans, notes, worksheet persistence and file integrity.
+3. Run `node tests/review.mjs` and `node tests/offline.mjs`. These checks
+   use simulated storage and UI. They cover the ledger, scenarios, profile
+   edits, backup integrity, restart safeguards and offline loading.
 4. Publish all files together to the Pages branch. Test the live upgrade from
    an earlier version, offline readiness, entry, review and a backup restore on
    the target devices. Never commit business data to the public repository.

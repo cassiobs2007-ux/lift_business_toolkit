@@ -137,3 +137,32 @@
   .ls-body {padding-block:12px}
 }
 
+
+/* Profile and restart controls. */
+.profile-line,.profile-link {display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%}
+.profile-line {gap:0 12px}
+.profile-line>span {min-width:0;overflow-wrap:anywhere}
+.profile-link {min-height:40px;padding:6px 3px;gap:6px;color:var(--green);font-weight:650;font-size:.88rem}
+.profile-link:hover span {text-decoration:underline;text-underline-offset:3px}
+.profile-hint,.restart-choice p {color:var(--muted);font-size:.94rem}
+#modalbody form>.profile-hint {margin:0 0 18px}
+.restart-choice+.restart-choice {padding-top:18px;border-top:1px solid var(--line);margin-top:18px!important}
+.restart-choice p {margin:6px 0 13px}
+.restart-choice .danger {border-color:#dcbdb5}
+.restart-choice .danger:hover {background:#fff5ef}
+.restart-warning {background:#fff3eb;color:#793621;padding:14px;border-radius:10px;font-size:.95rem}
+.restart-warning p {margin-top:6px}
+.restart-backups>div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.restart-backups strong {min-width:0;overflow-wrap:anywhere}
+.restart-check {cursor:pointer;min-height:44px}
+.restart-check input {width:21px;height:21px;flex:none;margin:0 3px;accent-color:#942f26}
+.restart-actions {justify-content:flex-end}
+#restart-delete {background:#9c3428;border-color:#9c3428;color:white}
+#restart-delete:hover:enabled {background:#7b271d}
+#restart-delete:disabled {cursor:not-allowed;background:#f0eeeb;color:#716b67;border-color:#e4dfda;opacity:1}
+@media (max-width:520px) {
+  .restart-choice .btn,.restart-backups .btn,.restart-actions .btn {width:100%;min-height:45px}
+  .profile-line {display:flex}
+  .profile-link {min-height:44px}
+}
+@media print {.profile-link {display:none}}

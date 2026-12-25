@@ -284,7 +284,12 @@ const liftStart=(()=>{
     const target=editing?last:step+1;
     editing=false;show(target);
   }
-  return {active,boot,leave,business,demo,title,region,back,edit,next,savedBusiness};
+  function welcomeAgain(){
+    closeModal();
+    draft=null;editing=false;returnToDemo=false;
+    show(0);
+  }
+  return {active,boot,leave,business,demo,title,region,back,edit,next,savedBusiness,choiceKey,welcomeAgain};
 })();
 
 liftStrings(`
@@ -330,4 +335,150 @@ Enter a quantity greater than zero.|Put aw mɛni, i fɔ pas zero.|Weka idadi kub
 Enter the cost per unit, or zero if it was free.|Put kɔst fɔ wan, ɔ zero if na fri.|Weka gharama ya moja, au sifuri kama ilikuwa bure.|Kyerɛw biako bo, anaa 0 sɛ wunyae kwa a.
 Check the stock quantity and cost.|Chɛk aw mɛni guds de ɛn wetin dɛn kɔs.|Kagua idadi na gharama ya bidhaa.|Hwɛ nneɛma dodow ne ne bo.
 This device already has a business. Reopen LIFT to use its records.|Biznɛs dɔn de ya. Opin LIFT bak fɔ yuz in rɛkɔd.|Kifaa hiki tayari kina biashara. Fungua LIFT tena kutumia rekodi zake.|Adwuma bi wɔ afiri yi so dedaw. San bue LIFT na fa ne nkyerɛwee di dwuma.
+`);
+
+/* Restarting preserves both workspaces unless a separate, explicit deletion
+   is confirmed. This origin can host other apps, so only touch LIFT's keys. */
+const liftRestart=(()=>{
+  const spaces=['live','demo'];
+  const session=id=>id===mode?{w,storedRaw,protectedSave}:sessions[id];
+  const unsaved=s=>s&&(s.protectedSave||JSON.stringify(s.w)!==s.storedRaw);
+
+  function open(){
+    modal('Restart LIFT',`<div class="restart-choice">
+      <h3>Keep my records</h3>
+      <p>Open the welcome screen again with your business and settings saved.</p>
+      ${eBtn('Restart and keep records','liftRestart.keep()',true)}
+    </div>
+    <div class="restart-choice">
+      <h3>Start from scratch</h3>
+      <p>Remove your business, demo changes and settings from this device. You can back up your records first.</p>
+      <button class="btn danger" type="button" onclick="liftRestart.review()">Reset all LIFT data</button>
+    </div>`);
+  }
+  function keep(){
+    // A reload would lose a session-only ledger. Keep it available in memory.
+    if(!storageOK||spaces.some(id=>unsaved(session(id)))){
+      liftStart.welcomeAgain();return;
+    }
+    window.history.replaceState(null,'',window.location.pathname+window.location.search+'#welcome');
+    window.location.reload();
+  }
+  function failed(message){
+    modal('Reset stopped',`<p role="alert">${esc(message)}</p>${btn('Cancel','closeModal()')}`);
+  }
+  const unavailable='LIFT could not finish the reset. Check your saved records and browser storage before trying again.';
+  function review(){
+    let before;
+    try{
+      // Delete the saved business last. No storage changes occur during review.
+      const names=[keys.mode,liftStart.choiceKey,liftLangKey,keys.demo,keys.live];
+      before=new Map(names.map(key=>[key,localStorage.getItem(key)]));
+    }catch{return failed(unavailable)}
+    const copies=[];
+    function addCopy(id,label,data,raw=null){
+      const name=typeof data?.profile?.name==='string'?data.profile.name:'';
+      copies.push({label,name,save:()=>raw===null?downloadBackup(id,data):
+        download('LIFT-'+id+'-recovery-'+today()+'.txt','text/plain',raw)});
+    }
+    for(const id of spaces){
+      const raw=before.get(keys[id]),s=session(id);
+      if(raw!==null){
+        let data;
+        try{data=JSON.parse(raw)}catch{}
+        if(data?.profile)addCopy(id,id==='live'?'Back up business':'Back up demo',data);
+        else addCopy(id,'Download unreadable records',null,raw);
+      }
+      if(s&&(unsaved(s)||s.storedRaw!==raw))addCopy(id,'Back up this session',s.w);
+    }
+    modal('Delete all LIFT data?',`<div class="restart-warning">
+      <strong>This permanently deletes all business records, demo changes and settings on this device.</strong>
+      <p>Keep a backup if you want to restore your records later. LIFT will reopen at the welcome screen.</p>
+    </div>
+    <div class="restart-backups">${copies.map(({name,label},n)=>`<div>
+      <strong translate="no">${esc(name)}</strong>
+      <button type="button" class="btn" id="restart-copy-${n}">${label}</button>
+    </div>`).join('')}</div>
+    <label class="restart-check"><input id="restart-ack" type="checkbox" autocomplete="off"><span>I understand this cannot be undone.</span></label>
+    <div class="actions restart-actions">${btn('Cancel','closeModal()')}
+      <button id="restart-delete" class="btn" type="button" disabled>Delete all data and restart</button>
+    </div>`);
+    copies.forEach((c,n)=>$('#restart-copy-'+n).onclick=c.save);
+    const ack=$('#restart-ack'),erase=$('#restart-delete');
+    ack.checked=false;erase.disabled=true;
+    ack.onchange=()=>{erase.disabled=!ack.checked};
+    erase.onclick=()=>{
+      if(!$('#dialog').open||erase!==$('#restart-delete')||erase.disabled||!ack.checked)return;
+      erase.disabled=true;
+      try{
+        for(const [key,raw] of before){
+          if(localStorage.getItem(key)!==raw){
+            failed('Your data changed in another tab. Check your records and try again.');return;
+          }
+        }
+        for(const [key,raw] of before){
+          if(raw===null)continue;
+          if(localStorage.getItem(key)!==raw)throw Error('Concurrent write');
+          localStorage.removeItem(key);
+          if(localStorage.getItem(key)!==null)throw Error('Removal failed');
+        }
+      }catch{
+        // Make a best effort to reverse a partial removal without overwriting
+        // newer records. Do not reload if storage was blocked.
+        for(const [key,raw] of before){
+          try{if(raw!==null&&localStorage.getItem(key)===null)localStorage.setItem(key,raw)}catch{}
+        }
+        failed(unavailable);return;
+      }
+      // A fresh document also discards in-memory forms and cached sessions.
+      window.location.reload();
+    };
+    $('#dialog').scrollTop=0;
+    ack.focus({preventScroll:true});
+  }
+  return {open,keep,review};
+})();
+
+// A full reset in another tab must not leave stale workspaces on display.
+window.addEventListener?.('storage',event=>{
+  if(event.newValue!==null||![keys.live,keys.demo].includes(event.key))return;
+  try{
+    if(event.storageArea===localStorage&&localStorage.getItem(keys.live)===null&&localStorage.getItem(keys.demo)===null)
+      window.location.reload();
+  }catch{}
+});
+
+liftStrings(`
+Edit profile|Chenj ditel|Hariri wasifu|Sesa nsɛm
+Edit demo profile|Chenj dɛmo ditel|Hariri biashara ya mfano|Sesa nhwɛso no ho nsɛm
+Edit opening balances|Chenj fɔs balans|Hariri salio la mwanzo|Sesa mfiase sika
+Save opening balances|Sɛv fɔs balans|Hifadhi salio la mwanzo|Fa mfiase sika sie
+Changes here only affect the demo.|Na di dɛmo nɔmɔ go chenj ya.|Mabadiliko haya yanahusu mfano pekee.|Nneɛma a wosesa wɔ ha ka nhwɛso no nkutoo.
+Changing opening balances affects your reports.|We yu chenj di fɔs balans, yu ripɔt dɛn go chenj.|Kubadili salio la mwanzo huathiri ripoti zako.|Sɛ wosesa mfiase sika a, ɛka wo amanneɛbɔ.
+You can change these details without changing your transactions.|Yu kin chenj dis ditel ya witawt chenj yu rɛkɔd dɛn.|Unaweza kubadili taarifa hizi bila kubadili miamala yako.|Wubetumi asesa nsɛm yi a ɛrenka wo sikasɛm ho nkyerɛwee.
+Change the currency label? Existing amounts will stay the same.|Chenj di mɔni nem? Di nɔmba dɛn go ste di sem.|Ubadili alama ya sarafu? Kiasi ulichoweka kitabaki vilevile.|Wopɛ sɛ wosesa sika no din? Sika dodow a woakyerɛw no rensesa.
+Opening balances saved.|Wi dɔn sɛv di fɔs balans.|Salio la mwanzo limehifadhiwa.|Yɛde mfiase sika no asie.
+Business profile saved.|Wi dɔn sɛv yu biznɛs ditel.|Taarifa za biashara zimehifadhiwa.|Yɛde adwuma no ho nsɛm asie.
+Choose an opening date on or before your first recorded activity.|Pik di de we yu fɔs rɛkɔd bin de ɔ wan de bifo dat.|Chagua tarehe ya kuanza iliyo sawa na au kabla ya rekodi yako ya kwanza.|Paw da a wodii kan kyerɛw biribi anaa da bi a edi ɛno anim.
+Start over|Stat bak|Anza upya|San fi ase
+Return to the welcome screen. Choose whether to keep or delete your records.|Go bak na di wɛlkɔm pej. Pik if yu wan kip ɔ pul yu rɛkɔd dɛn.|Rudi kwenye ukurasa wa kwanza. Chagua kuhifadhi au kufuta rekodi zako.|San kɔ akwaaba kratafa no so. Paw sɛ wobɛkora wo nkyerɛwee so anaa wobɛpopa.
+Restart LIFT|Stat LIFT bak|Anzisha LIFT upya|San hyɛ LIFT ase
+Keep my records|Kip mi rɛkɔd dɛn|Hifadhi rekodi zangu|Kora me nkyerɛwee so
+Open the welcome screen again with your business and settings saved.|Opin di wɛlkɔm pej bak. Yu biznɛs ɛn sɛtin dɛn go de yet.|Fungua tena ukurasa wa kwanza. Biashara na mipangilio yako itabaki.|San bue akwaaba kratafa no. W’adwuma ne wo nhyehyɛe bɛda hɔ.
+Restart and keep records|Stat bak ɛn kip di rɛkɔd dɛn|Anza upya na uhifadhi rekodi|San fi ase na kora nkyerɛwee so
+Start from scratch|Stat frɔm di biginin|Anza bila rekodi|Fi ase foforo
+Remove your business, demo changes and settings from this device. You can back up your records first.|Pul yu biznɛs, chenj na di dɛmo ɛn sɛtin dɛn pan dis divays. Yu kin sɛv kɔpi fɔs.|Futa biashara yako, mabadiliko ya mfano na mipangilio kwenye kifaa hiki. Unaweza kupakua nakala ya rekodi kwanza.|Popa w’adwuma, nsakrae a woayɛ wɔ nhwɛso no mu ne nhyehyɛe wɔ afiri yi so. Wubetumi adi kan atwe wo nkyerɛwee bi asie.
+Reset all LIFT data|Pul ɔl LIFT data|Futa data yote ya LIFT|Popa LIFT nsɛm nyinaa
+Delete all LIFT data?|Pul ɔl LIFT data?|Ufute data yote ya LIFT?|Wopɛ sɛ wopopa LIFT nsɛm nyinaa?
+This permanently deletes all business records, demo changes and settings on this device.|Dis go pul ɔl di biznɛs rɛkɔd, dɛmo chenj ɛn sɛtin dɛn pan dis divays fɔ gud.|Hii itafuta kabisa rekodi zote za biashara, mabadiliko ya mfano na mipangilio kwenye kifaa hiki.|Eyi bɛpopa adwuma no ho nkyerɛwee nyinaa, nsakrae a woayɛ wɔ nhwɛso no mu ne nhyehyɛe wɔ afiri yi so koraa.
+Keep a backup if you want to restore your records later. LIFT will reopen at the welcome screen.|Sɛv kɔpi if yu wan put yu rɛkɔd dɛn bak leta. LIFT go opin na di wɛlkɔm pej.|Hifadhi nakala ili uweze kurejesha rekodi baadaye. LIFT itafunguka kwenye ukurasa wa kwanza.|Fa nkyerɛwee no bi sie sɛ wopɛ sɛ wosan de ba akyiri yi a. LIFT bɛsan abue wɔ akwaaba kratafa no so.
+Back up business|Sɛv biznɛs kɔpi|Pakua nakala ya biashara|Twe adwuma no ho nsɛm sie
+Back up demo|Sɛv dɛmo kɔpi|Pakua nakala ya mfano|Twe nhwɛso no sie
+Back up this session|Sɛv kɔpi fɔ dis tɛm|Pakua nakala ya kipindi hiki|Twe mprempren nsɛm no sie
+Download unreadable records|Sɛv di rɛkɔd dɛn we LIFT nɔ ebul rid|Pakua rekodi zisizosomeka|Twe nkyerɛwee a LIFT ntumi nkenkan no
+I understand this cannot be undone.|A ɔndastand se a nɔ go ebul fɔ tɔn dis bak.|Ninaelewa kuwa hatua hii haiwezi kutenduliwa.|Mete ase sɛ merentumi nsan m’akyi wɔ eyi mu.
+Delete all data and restart|Pul ɔl data ɛn stat bak|Futa data yote na uanze upya|Popa nsɛm nyinaa na san fi ase
+Reset stopped|Wi dɔn tap di riset|Ufutaji umesitishwa|Yɛagyae nsɛm no popa
+LIFT could not finish the reset. Check your saved records and browser storage before trying again.|LIFT nɔ ebul dɔn di riset. Chɛk yu rɛkɔd ɛn di brawza say we i de sɛv tin bifo yu tray bak.|LIFT haikuweza kumaliza kufuta data. Kagua rekodi na hifadhi ya kivinjari kabla ya kujaribu tena.|LIFT antumi anwie nsɛm no popa. Hwɛ wo nkyerɛwee ne baabi a brawsa no de sie ansa na woasɔ ahwɛ bio.
+Your data changed in another tab. Check your records and try again.|Yu data dɔn chenj na ɔda tab. Chɛk yu rɛkɔd dɛn ɛn tray bak.|Data yako imebadilika kwenye kichupo kingine. Kagua rekodi zako na ujaribu tena.|Wo nsɛm asesa wɔ kratafa foforo so. Hwɛ wo nkyerɛwee na san sɔ hwɛ.
 `);

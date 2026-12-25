@@ -2,7 +2,7 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'lift-toolkit-shell:' + SCOPE + ':';
-const RELEASE = '4.1';
+const RELEASE = '4.2';
 const CACHE = PREFIX + RELEASE;
 const ASSETS = [
   'index.html', 'manifest.json', 'pwa.js', 'coach.js', 'review.js', 'workshops.js', 'review.css', 'walk.css', 'language.js', 'walk.js',
@@ -51,18 +51,18 @@ self.addEventListener('fetch', event => {
 });
 // Generated from the release bytes. Refresh these after editing an asset.
 const SHELL_HASHES = {
-  "index.html": "sha256-o2Q/sqyyX2VDaBAPfP8HCluAMMG5UlckBlXIRwaf3Jk=",
+  "index.html": "sha256-QW29LpeFg3IIJARYJl0G0MpKy00WFOSTsG6+h8MTUh0=",
   "manifest.json": "sha256-lJOmn0MJa0EkcNycUFzmrSFPI+NWf+pqE7p/X2qXGjo=",
   "pwa.js": "sha256-N4R5wj7gYKQN3eD/pRvb87Lr0wtW/2PqI1Y7sBg9QlU=",
-  "coach.js": "sha256-czYtaUcavOsnTJ1hjR+CxjC6zIP1sApSRrcx2u39tmA=",
+  "coach.js": "sha256-dJS9Bdmd3an5uk7JImiQEGiuvlJ+o36Lm41RfDqM0JI=",
   "review.js": "sha256-IomFDzvY8Wn3uLcTQFSW8obtNJ1F+p3AfiB3BhLiIpE=",
   "workshops.js": "sha256-q9TMtaxfRlwrZkfS30px/tPgjJak4Hmkm2FWsL+V8+U=",
   "review.css": "sha256-e2cTEnPN9FILwTw760ELN8Zv9skna3TJifYhd3Bc/Kw=",
   "walk.css": "sha256-zlM6x8O2zVNuUgardIJFl8M0KPeWOhj2JwlZMZOP7U4=",
   "language.js": "sha256-6og69xbkPS2hjw/kCx99gXJxI2sgWfi/PBRI5qiakBM=",
-  "walk.js": "sha256-/T40dOrqKZvo3TW3q/4VNz5fBT1NEMvrWgCp77trwe4=",
-  "setup.js": "sha256-DWM0jCTs1qjaSdY79HVXVuAHERTFjlvHUKCXm4jxMgE=",
-  "setup.css": "sha256-In1xX0RuaL6X7309/WCJTOoWOPAP4AAO8A/u6iZyl5o=",
+  "walk.js": "sha256-iw+nphA7ObAe4O0gVyoMkdeBCkB0NZHJ4a3Kfb4ap/M=",
+  "setup.js": "sha256-rxOxS/zqg3herzIHfU1V6QQqMU50/qhHFdAaJiy9lZo=",
+  "setup.css": "sha256-BPXMIAVXFVz3QVSBwYRDFxtax+CGcD0KUeUAx36/E8o=",
   "icons/market.svg": "sha256-TE4f76reas/zfOjQRknk3Y3SZUW2zTVHBL9GcaAz85c=",
   "icons/icon-192.png": "sha256-g3K4igQ5g6ar4mepY1taOw0wsXBvI8qgpoU4skAzpMY=",
   "icons/icon-512.png": "sha256-9ZBCLMHCDKI9CiRTRMuaahLhQdURKdv9pBHmoE+21sU=",
