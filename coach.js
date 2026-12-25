@@ -23,7 +23,7 @@ const LIFT_PAGE_FEATURE={inventory:'inventory',statements:'statements',health:'s
 const LIFT_MARGIN_DEFAULT=5;
 const LIFT_REVENUE_DROP=20;
 const LIFT_UNIT_COST_UP=10;
-const LIFT_COACH_VERSION='3.0';
+const LIFT_COACH_VERSION='4.0';
 const liftHasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 
 function liftModules(work){

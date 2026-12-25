@@ -19,7 +19,7 @@ const stub=(seed={})=>{
     FormData:class{constructor(el){this.val=el.val}get(k){return this.val[k]??null}}
   });
   const run=s=>vm.runInContext(s,sandbox);
-  for(const name of ['coach','review','workshops'])run(read(name+'.js'));
+  for(const name of ['coach','review','workshops','language','walk'])run(read(name+'.js'));
   run(js);run('function eventFor(val){return {preventDefault(){},target:{val}}}');
   return {run,q,storage};
 };
@@ -29,7 +29,7 @@ const {run,q,storage}=stub(),main=()=>q('#main').innerHTML;
 const original=run('JSON.stringify([w.profile,w.opening,w.tx,w.products,w.plans,w.campaigns])');
 check('existing screens, settings and monthly sections render',()=>{
   run('for(const id of Object.keys(names)){go(id);if(!$("#main").innerHTML.includes("<h1>"))throw Error(id)}');
-  assert.match(main(),/App version 3\.0/);assert.match(main(),/Check for updates/);
+  assert.match(main(),/App version 4\.0/);assert.match(main(),/Check for updates/);
   for(const id of ['summary','scenario','margin']){
     run(`rvOpen('${id}')`);assert.equal(run('reviewTab'),id);
     assert.doesNotMatch(main(),/NaN|undefined|Infinity/);
@@ -137,8 +137,78 @@ check('all generated action handlers parse',()=>{
 });
 check('offline integrity manifest matches the served files',()=>{
   const hashes=JSON.parse(read('sw.js').split('const SHELL_HASHES = ')[1].split(';')[0]);
-  assert.equal(Object.keys(hashes).length,11);
+  assert.equal(Object.keys(hashes).length,14);
   for(const [file,hash] of Object.entries(hashes))assert.equal('sha256-'+createHash('sha256').update(read(file,null)).digest('base64'),hash,file);
+});
+check('every page and review tab has an on-demand tour in each language',()=>{
+  const v=stub();
+  const ids=JSON.parse(v.run('JSON.stringify(Object.keys(names))'));
+  assert.equal(ids.length,15);
+  for(const page of ids){
+    v.run(`go("${page}")`);
+    const bar=v.q('#topbar').innerHTML;
+    assert.match(bar,/onclick="startWalk\(\)"/);assert.match(bar,/onclick="liftLanguageDialog\(\)"/);
+    assert.match(bar,/v4\.0/);assert.equal(v.run('walkId()'),page);
+    assert.equal(v.q('#quick-nav').innerHTML.match(/<button/g).length,5);
+  }
+  for(const id of ['margin','scenario'])assert.equal(v.run(`rvOpen("${id}"); walkId()`),id);
+  assert.equal(v.run('Object.values(liftWalks).flat().length'),83);
+  for(const id of [...ids,'margin','scenario']){
+    assert(v.run(`liftWalks.${id}.length>=4 && liftWalks.${id}.every(step=>step.target&&liftWords.has(step.title)&&new Set(step.copy).size===4)`),id);
+  }
+  assert(v.run('liftGlossary.every(row=>row.every(txt=>liftWords.has(txt)))'));
+});
+check('switching language is reversible and does not touch the ledger, workspace keys, currency or scenario',()=>{
+  const v=stub();
+  const state=()=>v.run('JSON.stringify([w,mode,month,page,reviewTab])');
+  v.run("rvOpen('scenario')");
+  const before=state(),keys=new Map(v.storage);
+  for(const k of ['sw','kri','tw','en']){
+    v.run(`liftChooseLanguage("${k}")`);
+    assert.equal(v.run('liftLang'),k);
+    assert.equal(v.storage.get('lift-toolkit-language-v1'),k);
+    assert.equal(state(),before);
+    assert.equal(stub(Object.fromEntries(v.storage)).run('liftLang'),k);
+    for(const [key,val] of v.storage)if(key!=='lift-toolkit-language-v1')assert.equal(keys.get(key),val);
+    assert.match(v.run("liftText('Goal SLE 11,000.00')"),/SLE 11,000\.00/);
+  }
+  assert.equal(stub({'lift-toolkit-language-v1':'bad-choice'}).run('liftLang'),'en');
+  assert.match(v.run('liftChooseLanguage("sw");glossaryRows("mtiririko")'),/Cash flow/);
+  assert.match(v.run('statements()'),/option value="Annual"/);
+  assert.equal(v.run("liftText('Record sale')"),'Andika mauzo');
+});
+check('a title can be translated repeatedly without changing typed fields or protected text',()=>{
+  const v=stub();
+  v.run(`document.createTreeWalker=()=>({nextNode(){return null}});
+    const caption={nodeType:3,parentElement:{closest:()=>false},nodeValue:"  Revenue "};
+    const untouched={nodeType:3,parentElement:{closest:()=>true},nodeValue:"Revenue"};
+    const redraw=lang=>{liftLang=lang;liftTranslate(caption,true);liftTranslate(untouched,true);return caption.nodeValue}`);
+  for(const [k,name] of Object.entries({sw:'Mauzo',tw:'Adetɔn',kri:'Sel mɔni',en:'Revenue'})){
+    assert.equal(v.run(`redraw('${k}')`),'  '+name+' ');
+    assert.equal(v.run('untouched.nodeValue'),'Revenue');
+  }
+});
+check('spotlight steps navigate, finish and dismiss without posting transactions',()=>{
+  for(const [width,height] of [[320,568],[390,844],[1360,850]]){
+    const v=stub(),{run,q}=v;
+    run(`window.innerHeight=${height}; window.scrollX=0;window.scrollY=25;
+      window.scrollTo=({top})=>window.scrollY=top;
+      window.addEventListener=window.removeEventListener=()=>{};
+      document.documentElement={clientWidth:${width},scrollHeight:1800,classList:document.body.classList};
+      document.activeElement=$('#walk-open');
+      const el={getClientRects:()=>[1],getBoundingClientRect:()=>({top:110-window.scrollY,bottom:160-window.scrollY,left:25,right:255,width:230,height:50})};
+      $('#main').querySelector=()=>el;
+      Object.assign($('.walk-card'),{offsetHeight:270,offsetWidth:Math.min(392,${width}-24)});
+      for(const s of ['.walk-card','.walk-track i','#walk-ring'])$(s).style={};
+      const startState=JSON.stringify(w);`);
+    run('startWalk()');
+    assert.equal(q('#walk-count').textContent,'1 / 6');
+    run('walkMove(1); walkMove(-1)');assert.equal(q('#walk-back').disabled,true);
+    run('walkMove(1); endWalk()');assert.equal(run('window.scrollY'),25);
+    run('startWalk();for(let i=0;i<6;i++)walkMove(1)');
+    assert.equal(run('walkSession'),null);assert(!q('#walk').open);
+    assert(run('startState===JSON.stringify(w)'));
+  }
 });
 console.log(count,'review checks passed.');
 

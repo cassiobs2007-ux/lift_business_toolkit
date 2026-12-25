@@ -1,16 +1,32 @@
-# LIFT Business Toolkit 3.0
+# LIFT Business Toolkit 4.0
 
 An offline-first bookkeeping and learning app for small businesses. The original
 ledger, workspace keys, app address, manifest identity and v1 JSON envelope stay
 the same. Keep using the same browser or installed app. Nothing needs to be
 uploaded to use the toolkit.
 
+## Guided help and language in version 4
+
+- Select **Walk me through** (**Guide** on narrow screens) on any page.
+  The tour highlights controls, uses the current review tab, and skips missing
+  tools. Use Back, Next and Finish, or the arrow keys and Escape. Closing the
+  tour returns to the original position without writing any transactions.
+- Use the globe for English, Krio, Kiswahili or Twi. The choice stays in this
+  browser separately from the business and the backup. The same language
+  applies to both workspaces. Currency labels, amounts and exports are unchanged.
+- Guided steps, core controls, and glossary examples are bundled for offline use.
+  Some longer course material, messages and technical notes remain in English.
+  The new translations are drafts for review by fluent speakers before teaching.
+- To edit a tour, update the target selector, label and four descriptions in
+  `walk.js`. Keep labels and translated controls together in `language.js`.
+  Never translate stored values or use translated labels as form keys.
+
 ## Updating an installed copy
 
 1. Export a JSON backup in **Settings & data**. Keep real business records private.
 2. Open LIFT online to let it fetch the update. If the old layout is still
    visible, finish any open entries, close the app and reopen it while connected.
-3. The header shows **v3.0**. Tap it for offline status and **Check for updates**.
+3. The header shows **v4.0**. Tap it for offline status and **Check for updates**.
    New files activate after the full shell downloads. An already open page
    keeps its current form and code until a reload. Choose **Apply update** when
    ready if the app offers it. Never clear site data to update the app.

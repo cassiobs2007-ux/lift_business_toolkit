@@ -203,7 +203,7 @@ function rvSaveMemo(ev){
 function rvTask(m,t){
   const late=!t.done&&t.due&&t.due<today();
   return `<div class="rv-task"><button type="button" class="task-check ${t.done?'done':''}" onclick="rvToggle('${m}')" aria-label="${t.done?'Reopen':'Complete'} next step for ${monthName(m)}" aria-pressed="${t.done}">${t.done?icon('check',17):''}</button>
-    <div><b>${esc(t.action)}</b><small class="${late?'rv-attn':''}">${monthName(m)} review${t.done?' · Complete':t.due?' · '+(late?'Follow-up was due ':'Due ')+t.due:' · Open'}</small></div></div>`;
+    <div><b translate="no">${esc(t.action)}</b><small class="${late?'rv-attn':''}">${monthName(m)} review${t.done?' · Complete':t.due?' · '+(late?'Follow-up was due ':'Due ')+t.due:' · Open'}</small></div></div>`;
 }
 function rvToggle(m){
   const memo=w.tools.reviews?.[m]?.memo;
@@ -381,7 +381,7 @@ function rvEvidence(work,from,to,name){
 }
 function rvEvidenceSection(s,from,to,name){
   const rec=rvEvidence(w,from,to,name);
-  const rows=rec.map(t=>`<button class="rv-evidence" onclick="entry(${eArg(t.type)},${eArg(t.id)})"><span><b>${esc(eTitle(t))}</b><small>${esc(t.date)}${t.party?' · '+esc(t.party):''}</small></span>
+  const rows=rec.map(t=>`<button class="rv-evidence" onclick="entry(${eArg(t.type)},${eArg(t.id)})"><span><b translate="no">${esc(eTitle(t))}</b><small>${esc(t.date)}${t.party?' · '+esc(t.party):''}</small></span>
     <span>${['sale','loss'].includes(t.type)?rvUnits(t.qty)+(t.type==='sale'?' sold':' lost'):money(t.type==='repay'?+t.interest:+t.amount)} ${icon('chev',15)}</span></button>`).join('');
   const productCosts=name==='Cost of goods sold'?w.products.filter(p=>s.stocks[p.id].soldQty).map(p=>{
     const item=s.stocks[p.id];
@@ -518,7 +518,7 @@ function rvView(){
   const history=Object.keys(w.tools.reviews||{}).sort().reverse();
   const content=reviewTab==='summary'?`<div class="rv-columns"><div>${rvGoalPanel(range,r)}${rvPlanPanel(range,r)}</div><div>${rvCashPanel(range,r)}${rvMemoPanel(range,r)}</div></div>`:
     reviewTab==='margin'?rvBridgePanel():rvScenarioView(range);
-  return head('Monthly review',esc(w.profile.name)+' · '+monthName(month,true),`<div class="rv-pick"><button class="iconbtn" aria-label="Previous month" onclick="rvOpen(reviewTab,addMonth(month,-1))">${icon('chev',16)}</button>${monthPick()}<button class="iconbtn" aria-label="Next month" onclick="rvOpen(reviewTab,addMonth(month,1))">${icon('chev',16)}</button></div>`)+
+  return head('Monthly review','<span translate="no">'+esc(w.profile.name)+'</span> · '+monthName(month,true),`<div class="rv-pick"><button class="iconbtn" aria-label="Previous month" onclick="rvOpen(reviewTab,addMonth(month,-1))">${icon('chev',16)}</button>${monthPick()}<button class="iconbtn" aria-label="Next month" onclick="rvOpen(reviewTab,addMonth(month,1))">${icon('chev',16)}</button></div>`)+
     `<div class="rv-tabs" role="group" aria-label="Monthly review sections">${Object.entries(RV_TABS).map(([id,label])=>`<button type="button" aria-pressed="${id===reviewTab}" onclick="rvOpen('${id}')">${label}</button>`).join('')}</div>
     ${content}<div class="rv-line rv-end">
     ${history.length?eField('Saved months',eSelect('history',eOpt('','Choose a review','')+history.map(m=>eOpt(m,monthName(m,true),month)).join(''),'onchange="if(this.value)rvOpen(\'summary\',this.value)"')):''}
