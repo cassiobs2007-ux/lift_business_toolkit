@@ -1,13 +1,15 @@
 /* First visit and guided business setup. A draft lives only in this tab until
    the owner confirms the review. No demo data is copied into a business. */
 'use strict';
+const seedWordmark='<img class="ps-wordmark" src="./icons/prosperseed.png?v=4.3" width="720" height="240" alt="ProsperSeed" translate="no">';
+const seedMark='<img class="ps-mark" src="./icons/icon-192.png?v=4.3" width="192" height="192" alt="ProsperSeed" translate="no">';
 const liftStart=(()=>{
   const choiceKey='lift-toolkit-welcome-v1';
   const countries={'Sierra Leone':'SLE','Kenya':'KES','Ghana':'GHS'};
   const currencies=['SLE','KES','GHS','USD','CAD','GBP','EUR','NGN','UGX','ZAR','BRL'];
   const saleTypes={products:'Products',services:'Services',both:'Products and services'};
   const questions=[
-    'Welcome to LIFT',
+    'Welcome to ProsperSeed',
     'What’s the name of your business?',
     'What do you sell?',
     'Where is your business?',
@@ -62,11 +64,11 @@ const liftStart=(()=>{
     editing=false;show(1);
   }
   function title(){
-    return liftText(questions[step])+' · LIFT';
+    return liftText(questions[step])+(step?' · ProsperSeed':'');
   }
   function brand(){
     return `<header class="ls-head">
-      <div class="ls-brand"><span class="mark">${icon('leaf',27)}</span><strong>LIFT</strong><small>v${LIFT_COACH_VERSION}</small></div>
+      <div class="ls-brand">${seedWordmark}<small>v${LIFT_COACH_VERSION}</small></div>
       <button type="button" id="first-language" aria-label="Language" aria-haspopup="dialog" onclick="liftLanguageDialog()">
       ${liftGlobe}<span id="first-current" translate="no">${liftLanguageNames[liftLang]}</span>${icon('chev',14)}</button>
     </header>`;
@@ -75,10 +77,10 @@ const liftStart=(()=>{
   function welcome(){
     const has=savedBusiness();
     return `<section class="ls-welcome">
-      <div class="ls-scene" aria-hidden="true"><img src="./icons/market.svg" alt="" width="500" height="380"></div>
+      <div class="ls-scene" aria-hidden="true"><img src="./icons/market.svg?v=4.3" alt="" width="500" height="380"></div>
       <div class="ls-copy">
-        <h1 tabindex="-1">Welcome to LIFT</h1>
-        <p class="ls-sub">Keep track of sales, costs and profit in one place.</p>
+        <h1 tabindex="-1">Welcome to ProsperSeed</h1>
+        <p class="ls-sub">Grow your business, one entry at a time.</p>
         <div class="ls-paths">
           <button type="button" class="ls-path ls-main" onclick="liftStart.business()">
             ${icon('store',23)}<span>${has?'Open my business':'Set up my business'}</span>${icon('chev',19)}
@@ -87,7 +89,7 @@ const liftStart=(()=>{
             ${liftPlay}<span>Try the demo</span>${icon('chev',19)}
           </button>
         </div>
-        <p class="ls-note">Practise with a sample shop in the demo. Your own records stay separate.</p>
+        <p class="ls-note">Track sales, costs and profit in a sample shop. Your own records stay separate.</p>
         ${onDevice()}
       </div></section>`;
   }
@@ -249,7 +251,7 @@ const liftStart=(()=>{
   }
   function finish(){
     if(savedBusiness()){
-      issue('','This device already has a business. Reopen LIFT to use its records.');return;
+      issue('','This device already has a business. Reopen ProsperSeed to use its records.');return;
     }
     for(let n=1;n<last;n++){
       const problem=validateStep(n,draft);
@@ -293,10 +295,10 @@ const liftStart=(()=>{
 })();
 
 liftStrings(`
-Welcome to LIFT|Wɛlkɔm na LIFT|Karibu LIFT|Akwaaba ba LIFT
-Keep track of sales, costs and profit in one place.|Chɛk wetin yu sɛl, wetin yu spɛn ɛn yu prɔfit na wan ples.|Fuatilia mauzo, gharama na faida mahali pamoja.|Hwɛ wo adetɔn, ka ne mfaso wɔ baabi baako.
+Welcome to ProsperSeed|Wɛlkɔm na ProsperSeed|Karibu ProsperSeed|Akwaaba ba ProsperSeed
+Grow your business, one entry at a time.|Mek yu biznɛs gro, wan rɛkɔd afta di ɔda.|Kuza biashara yako kwa kuandika kila muamala.|Ma w’adwuma nyin bere a wokyerɛw wo sikasɛm mmiako mmiako.
 Try the demo|Tray di dɛmo|Jaribu mfano|Sɔ nhwɛso no hwɛ
-Practise with a sample shop in the demo. Your own records stay separate.|Praktis wit di dɛmo shɔp. Yu yon rɛkɔd dɛn de sɛpret.|Fanya mazoezi kwa duka la mfano. Rekodi zako zinabaki tofauti.|Fa sotɔɔ ho nhwɛso no sua. Wo nkyerɛwee ankasa da ne nkyɛn.
+Track sales, costs and profit in a sample shop. Your own records stay separate.|Chɛk wetin di dɛmo shɔp sɛl, wetin i spɛn ɛn in prɔfit. Yu yon rɛkɔd dɛn de sɛpret.|Fuatilia mauzo, gharama na faida katika duka la mfano. Rekodi zako zinabaki tofauti.|Hwɛ adetɔn, ka ne mfaso wɔ nhwɛso sotɔɔ no mu. Wo nkyerɛwee ankasa da ne nkyɛn.
 Your records stay on this device.|Yu rɛkɔd dɛn de pan dis divays.|Rekodi zako zinabaki kwenye kifaa hiki.|Wo nkyerɛwee da afiri yi so.
 Storage is unavailable. Changes will last only until you close this page.|Wi nɔ ebul fɔ sɛv. Yu chenj dɛn go lɔs we yu lɔk dis pej.|Hifadhi haipatikani. Mabadiliko yatapotea ukifunga ukurasa huu.|Yɛrentumi mfa nsɛm no nsie. Sɛ woto kratafa yi mu a, nsakrae no bɛyera.
 Step ~ of ~|Stɛp @1 pan @2|Hatua ya @1 kati ya @2|Anammɔn @1 wɔ @2 mu
@@ -334,18 +336,18 @@ Enter a product name.|Rayt di prodɔkt nem.|Andika jina la bidhaa.|Kyerɛw ade n
 Enter a quantity greater than zero.|Put aw mɛni, i fɔ pas zero.|Weka idadi kubwa kuliko sifuri.|Kyerɛw dodow a ɛboro 0.
 Enter the cost per unit, or zero if it was free.|Put kɔst fɔ wan, ɔ zero if na fri.|Weka gharama ya moja, au sifuri kama ilikuwa bure.|Kyerɛw biako bo, anaa 0 sɛ wunyae kwa a.
 Check the stock quantity and cost.|Chɛk aw mɛni guds de ɛn wetin dɛn kɔs.|Kagua idadi na gharama ya bidhaa.|Hwɛ nneɛma dodow ne ne bo.
-This device already has a business. Reopen LIFT to use its records.|Biznɛs dɔn de ya. Opin LIFT bak fɔ yuz in rɛkɔd.|Kifaa hiki tayari kina biashara. Fungua LIFT tena kutumia rekodi zake.|Adwuma bi wɔ afiri yi so dedaw. San bue LIFT na fa ne nkyerɛwee di dwuma.
+This device already has a business. Reopen ProsperSeed to use its records.|Biznɛs dɔn de ya. Opin ProsperSeed bak fɔ yuz in rɛkɔd.|Kifaa hiki tayari kina biashara. Fungua ProsperSeed tena kutumia rekodi zake.|Adwuma bi wɔ afiri yi so dedaw. San bue ProsperSeed na fa ne nkyerɛwee di dwuma.
 `);
 
 /* Restarting preserves both workspaces unless a separate, explicit deletion
-   is confirmed. This origin can host other apps, so only touch LIFT's keys. */
+   is confirmed. This origin can host other apps, so only touch ProsperSeed's keys. */
 const liftRestart=(()=>{
   const spaces=['live','demo'];
   const session=id=>id===mode?{w,storedRaw,protectedSave}:sessions[id];
   const unsaved=s=>s&&(s.protectedSave||JSON.stringify(s.w)!==s.storedRaw);
 
   function open(){
-    modal('Restart LIFT',`<div class="restart-choice">
+    modal('Restart ProsperSeed',`<div class="restart-choice">
       <h3>Keep my records</h3>
       <p>Open the welcome screen again with your business and settings saved.</p>
       ${eBtn('Restart and keep records','liftRestart.keep()',true)}
@@ -353,7 +355,7 @@ const liftRestart=(()=>{
     <div class="restart-choice">
       <h3>Start from scratch</h3>
       <p>Remove your business, demo changes and settings from this device. You can back up your records first.</p>
-      <button class="btn danger" type="button" onclick="liftRestart.review()">Reset all LIFT data</button>
+      <button class="btn danger" type="button" onclick="liftRestart.review()">Reset all ProsperSeed data</button>
     </div>`);
   }
   function keep(){
@@ -367,7 +369,7 @@ const liftRestart=(()=>{
   function failed(message){
     modal('Reset stopped',`<p role="alert">${esc(message)}</p>${btn('Cancel','closeModal()')}`);
   }
-  const unavailable='LIFT could not finish the reset. Check your saved records and browser storage before trying again.';
+  const unavailable='ProsperSeed could not finish the reset. Check your saved records and browser storage before trying again.';
   function review(){
     let before;
     try{
@@ -379,7 +381,7 @@ const liftRestart=(()=>{
     function addCopy(id,label,data,raw=null){
       const name=typeof data?.profile?.name==='string'?data.profile.name:'';
       copies.push({label,name,save:()=>raw===null?downloadBackup(id,data):
-        download('LIFT-'+id+'-recovery-'+today()+'.txt','text/plain',raw)});
+        download('ProsperSeed-'+id+'-recovery-'+today()+'.txt','text/plain',raw)});
     }
     for(const id of spaces){
       const raw=before.get(keys[id]),s=session(id);
@@ -391,9 +393,9 @@ const liftRestart=(()=>{
       }
       if(s&&(unsaved(s)||s.storedRaw!==raw))addCopy(id,'Back up this session',s.w);
     }
-    modal('Delete all LIFT data?',`<div class="restart-warning">
+    modal('Delete all ProsperSeed data?',`<div class="restart-warning">
       <strong>This permanently deletes all business records, demo changes and settings on this device.</strong>
-      <p>Keep a backup if you want to restore your records later. LIFT will reopen at the welcome screen.</p>
+      <p>Keep a backup if you want to restore your records later. ProsperSeed will reopen at the welcome screen.</p>
     </div>
     <div class="restart-backups">${copies.map(({name,label},n)=>`<div>
       <strong translate="no">${esc(name)}</strong>
@@ -462,23 +464,23 @@ Business profile saved.|Wi dɔn sɛv yu biznɛs ditel.|Taarifa za biashara zimeh
 Choose an opening date on or before your first recorded activity.|Pik di de we yu fɔs rɛkɔd bin de ɔ wan de bifo dat.|Chagua tarehe ya kuanza iliyo sawa na au kabla ya rekodi yako ya kwanza.|Paw da a wodii kan kyerɛw biribi anaa da bi a edi ɛno anim.
 Start over|Stat bak|Anza upya|San fi ase
 Return to the welcome screen. Choose whether to keep or delete your records.|Go bak na di wɛlkɔm pej. Pik if yu wan kip ɔ pul yu rɛkɔd dɛn.|Rudi kwenye ukurasa wa kwanza. Chagua kuhifadhi au kufuta rekodi zako.|San kɔ akwaaba kratafa no so. Paw sɛ wobɛkora wo nkyerɛwee so anaa wobɛpopa.
-Restart LIFT|Stat LIFT bak|Anzisha LIFT upya|San hyɛ LIFT ase
+Restart ProsperSeed|Stat ProsperSeed bak|Anzisha ProsperSeed upya|San hyɛ ProsperSeed ase
 Keep my records|Kip mi rɛkɔd dɛn|Hifadhi rekodi zangu|Kora me nkyerɛwee so
 Open the welcome screen again with your business and settings saved.|Opin di wɛlkɔm pej bak. Yu biznɛs ɛn sɛtin dɛn go de yet.|Fungua tena ukurasa wa kwanza. Biashara na mipangilio yako itabaki.|San bue akwaaba kratafa no. W’adwuma ne wo nhyehyɛe bɛda hɔ.
 Restart and keep records|Stat bak ɛn kip di rɛkɔd dɛn|Anza upya na uhifadhi rekodi|San fi ase na kora nkyerɛwee so
 Start from scratch|Stat frɔm di biginin|Anza bila rekodi|Fi ase foforo
 Remove your business, demo changes and settings from this device. You can back up your records first.|Pul yu biznɛs, chenj na di dɛmo ɛn sɛtin dɛn pan dis divays. Yu kin sɛv kɔpi fɔs.|Futa biashara yako, mabadiliko ya mfano na mipangilio kwenye kifaa hiki. Unaweza kupakua nakala ya rekodi kwanza.|Popa w’adwuma, nsakrae a woayɛ wɔ nhwɛso no mu ne nhyehyɛe wɔ afiri yi so. Wubetumi adi kan atwe wo nkyerɛwee bi asie.
-Reset all LIFT data|Pul ɔl LIFT data|Futa data yote ya LIFT|Popa LIFT nsɛm nyinaa
-Delete all LIFT data?|Pul ɔl LIFT data?|Ufute data yote ya LIFT?|Wopɛ sɛ wopopa LIFT nsɛm nyinaa?
+Reset all ProsperSeed data|Pul ɔl ProsperSeed data|Futa data yote ya ProsperSeed|Popa ProsperSeed nsɛm nyinaa
+Delete all ProsperSeed data?|Pul ɔl ProsperSeed data?|Ufute data yote ya ProsperSeed?|Wopɛ sɛ wopopa ProsperSeed nsɛm nyinaa?
 This permanently deletes all business records, demo changes and settings on this device.|Dis go pul ɔl di biznɛs rɛkɔd, dɛmo chenj ɛn sɛtin dɛn pan dis divays fɔ gud.|Hii itafuta kabisa rekodi zote za biashara, mabadiliko ya mfano na mipangilio kwenye kifaa hiki.|Eyi bɛpopa adwuma no ho nkyerɛwee nyinaa, nsakrae a woayɛ wɔ nhwɛso no mu ne nhyehyɛe wɔ afiri yi so koraa.
-Keep a backup if you want to restore your records later. LIFT will reopen at the welcome screen.|Sɛv kɔpi if yu wan put yu rɛkɔd dɛn bak leta. LIFT go opin na di wɛlkɔm pej.|Hifadhi nakala ili uweze kurejesha rekodi baadaye. LIFT itafunguka kwenye ukurasa wa kwanza.|Fa nkyerɛwee no bi sie sɛ wopɛ sɛ wosan de ba akyiri yi a. LIFT bɛsan abue wɔ akwaaba kratafa no so.
+Keep a backup if you want to restore your records later. ProsperSeed will reopen at the welcome screen.|Sɛv kɔpi if yu wan put yu rɛkɔd dɛn bak leta. ProsperSeed go opin na di wɛlkɔm pej.|Hifadhi nakala ili uweze kurejesha rekodi baadaye. ProsperSeed itafunguka kwenye ukurasa wa kwanza.|Fa nkyerɛwee no bi sie sɛ wopɛ sɛ wosan de ba akyiri yi a. ProsperSeed bɛsan abue wɔ akwaaba kratafa no so.
 Back up business|Sɛv biznɛs kɔpi|Pakua nakala ya biashara|Twe adwuma no ho nsɛm sie
 Back up demo|Sɛv dɛmo kɔpi|Pakua nakala ya mfano|Twe nhwɛso no sie
 Back up this session|Sɛv kɔpi fɔ dis tɛm|Pakua nakala ya kipindi hiki|Twe mprempren nsɛm no sie
-Download unreadable records|Sɛv di rɛkɔd dɛn we LIFT nɔ ebul rid|Pakua rekodi zisizosomeka|Twe nkyerɛwee a LIFT ntumi nkenkan no
+Download unreadable records|Sɛv di rɛkɔd dɛn we ProsperSeed nɔ ebul rid|Pakua rekodi zisizosomeka|Twe nkyerɛwee a ProsperSeed ntumi nkenkan no
 I understand this cannot be undone.|A ɔndastand se a nɔ go ebul fɔ tɔn dis bak.|Ninaelewa kuwa hatua hii haiwezi kutenduliwa.|Mete ase sɛ merentumi nsan m’akyi wɔ eyi mu.
 Delete all data and restart|Pul ɔl data ɛn stat bak|Futa data yote na uanze upya|Popa nsɛm nyinaa na san fi ase
 Reset stopped|Wi dɔn tap di riset|Ufutaji umesitishwa|Yɛagyae nsɛm no popa
-LIFT could not finish the reset. Check your saved records and browser storage before trying again.|LIFT nɔ ebul dɔn di riset. Chɛk yu rɛkɔd ɛn di brawza say we i de sɛv tin bifo yu tray bak.|LIFT haikuweza kumaliza kufuta data. Kagua rekodi na hifadhi ya kivinjari kabla ya kujaribu tena.|LIFT antumi anwie nsɛm no popa. Hwɛ wo nkyerɛwee ne baabi a brawsa no de sie ansa na woasɔ ahwɛ bio.
+ProsperSeed could not finish the reset. Check your saved records and browser storage before trying again.|ProsperSeed nɔ ebul dɔn di riset. Chɛk yu rɛkɔd ɛn di brawza say we i de sɛv tin bifo yu tray bak.|ProsperSeed haikuweza kumaliza kufuta data. Kagua rekodi na hifadhi ya kivinjari kabla ya kujaribu tena.|ProsperSeed antumi anwie nsɛm no popa. Hwɛ wo nkyerɛwee ne baabi a brawsa no de sie ansa na woasɔ ahwɛ bio.
 Your data changed in another tab. Check your records and try again.|Yu data dɔn chenj na ɔda tab. Chɛk yu rɛkɔd dɛn ɛn tray bak.|Data yako imebadilika kwenye kichupo kingine. Kagua rekodi zako na ujaribu tena.|Wo nsɛm asesa wɔ kratafa foforo so. Hwɛ wo nkyerɛwee na san sɔ hwɛ.
 `);

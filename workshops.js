@@ -154,6 +154,6 @@ function wsExport(){
     s.fields.forEach(([label],i)=>rows.push([t.date,s.title,label,t.values[i]]));
     rows.push([t.date,s.title,'One step to try',t.action]);
   }
-  csvDownload('LIFT-worksheets-'+today()+'.csv',rows);
+  csvDownload('ProsperSeed-worksheets-'+today()+'.csv',rows);
 }
 

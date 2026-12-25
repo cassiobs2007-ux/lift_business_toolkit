@@ -41,9 +41,9 @@ const dispatch=async(type,props={})=>{
 };
 await dispatch('install');
 const cache=[...liveCaches.values()][0];
-assert.equal(cache.size,17);
-assert.equal(networkCalls,17);
-console.log('PASS: all 17 required app assets fetched from actual HTTP server and stored by worker install logic');
+assert.equal(cache.size,18);
+assert.equal(networkCalls,18);
+console.log('PASS: all 18 required app assets fetched from actual HTTP server and stored by worker install logic');
 liveCaches.set('other-app-cache',new Map());
 liveCaches.set('lift-toolkit-shell:'+scope+':old',new Map());
 await dispatch('activate');
@@ -52,13 +52,13 @@ console.log('PASS: activate claims clients and does not erase unrelated caches')
 await new Promise(resolve=>server.close(resolve));
 for(const url of [scope,scope+'?install=1',scope+'index.html']){
  const response=await dispatch('fetch',{request:{url,method:'GET',mode:'navigate'}});
- assert(response);assert((await response.text()).includes('LIFT Business Toolkit'));
+ assert(response);assert((await response.text()).includes('<title>ProsperSeed</title>'));
 }
-for(const name of ['manifest.json','pwa.js','coach.js','review.css','review.js','workshops.js','language.js','walk.js','walk.css','setup.js','setup.css','icons/market.svg','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png']){
- const response=await dispatch('fetch',{request:{url:scope+name,method:'GET',mode:'cors'}});
+for(const name of ['manifest.json','pwa.js','coach.js','review.css','review.js','workshops.js','language.js','walk.js','walk.css','setup.js','setup.css','icons/market.svg','icons/prosperseed.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png']){
+ const response=await dispatch('fetch',{request:{url:scope+name+(name==='manifest.json'?'':'?v=4.3'),method:'GET',mode:'cors'}});
  assert(response);assert((await response.arrayBuffer()).byteLength>0);
 }
-assert.equal(networkCalls,17);
+assert.equal(networkCalls,18);
 assert.equal(await dispatch('fetch',{request:{url:origin+'/other/',method:'GET',mode:'navigate'}}),undefined);
 assert.equal(await dispatch('fetch',{request:{url:'https://other.invalid/',method:'GET',mode:'navigate'}}),undefined);
 assert.equal(await dispatch('fetch',{request:{url:scope+'index.html',method:'POST',mode:'navigate'}}),undefined);

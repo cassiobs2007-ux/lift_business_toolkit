@@ -33,7 +33,7 @@ const {run,q,storage}=stub(),main=()=>q('#main').innerHTML;
 const original=run('JSON.stringify([w.profile,w.opening,w.tx,w.products,w.plans,w.campaigns])');
 check('existing screens, settings and monthly sections render',()=>{
   run('for(const id of Object.keys(names)){go(id);if(!$("#main").innerHTML.includes("<h1>"))throw Error(id)}');
-  assert.match(main(),/App version 4\.2/);assert.match(main(),/Check for updates/);
+  assert.match(main(),/App version 4\.3/);assert.match(main(),/Check for updates/);
   for(const id of ['summary','scenario','margin']){
     run(`rvOpen('${id}')`);assert.equal(run('reviewTab'),id);
     assert.doesNotMatch(main(),/NaN|undefined|Infinity/);
@@ -139,9 +139,28 @@ check('all generated action handlers parse',()=>{
     new vm.Script(`(function(event){${dec}})`);
   }
 });
+check('ProsperSeed keeps the existing installation and ships the promised icon sizes',()=>{
+  const manifest=JSON.parse(read('manifest.json'));
+  assert.equal(manifest.name,'ProsperSeed');
+  assert.equal(manifest.short_name,'ProsperSeed');
+  for(const key of ['id','start_url','scope'])assert.equal(manifest[key],'./');
+  assert.equal(manifest.icons.length,3);
+  assert(manifest.icons.some(icon=>icon.purpose==='maskable'&&icon.sizes==='512x512'));
+  const dimensions=file=>{
+    const png=read(file.split('?')[0],null);
+    assert.equal(png.toString('ascii',1,4),'PNG');
+    return [png.readUInt32BE(16),png.readUInt32BE(20)].join('x');
+  };
+  for(const {src,sizes} of manifest.icons)assert.equal(dimensions(src),sizes);
+  assert.equal(dimensions('icons/apple-touch-icon.png'),'180x180');
+  assert.equal(dimensions('icons/prosperseed.png'),'720x240');
+  assert.match(read('index.html'),/<meta name="apple-mobile-web-app-title" content="ProsperSeed">/);
+  assert.match(q('#sidebar').innerHTML,/by LIFT/);
+  assert.match(q('#topbar').innerHTML,/alt="ProsperSeed"/);
+});
 check('offline integrity manifest matches the served files',()=>{
   const hashes=JSON.parse(read('sw.js').split('const SHELL_HASHES = ')[1].split(';')[0]);
-  assert.equal(Object.keys(hashes).length,17);
+  assert.equal(Object.keys(hashes).length,18);
   for(const [file,hash] of Object.entries(hashes))assert.equal('sha256-'+createHash('sha256').update(read(file,null)).digest('base64'),hash,file);
 });
 check('every page and review tab has an on-demand tour in each language',()=>{
@@ -152,7 +171,7 @@ check('every page and review tab has an on-demand tour in each language',()=>{
     v.run(`go("${page}")`);
     const bar=v.q('#topbar').innerHTML;
     assert.match(bar,/onclick="startWalk\(\)"/);assert.match(bar,/onclick="liftLanguageDialog\(\)"/);
-    assert.match(bar,/v4\.2/);assert.equal(v.run('walkId()'),page);
+    assert.match(bar,/v4\.3/);assert.equal(v.run('walkId()'),page);
     assert.equal(v.q('#quick-nav').innerHTML.match(/<button/g).length,5);
   }
   for(const id of ['margin','scenario'])assert.equal(v.run(`rvOpen("${id}"); walkId()`),id);
@@ -248,6 +267,9 @@ check('welcome is the first view and leaves storage and dashboard untouched',()=
   assert(v.q('#shell').hidden&&!v.q('#intro').hidden);
   assert.match(v.intro(),/Try the demo/);
   assert.match(v.intro(),/Set up my business/);
+  assert.match(v.intro(),/icons\/prosperseed\.png/);
+  assert.match(v.intro(),/Grow your business, one entry at a time\./);
+  assert.equal(v.run('liftStart.title()'),'Welcome to ProsperSeed');
   assert.equal(v.q('#main').innerHTML,'');
   assert.equal(v.storage.size,0);
   assert.equal(v.run('w'),undefined);
@@ -337,6 +359,11 @@ check('all four languages work before setup, and switching preserves a partial d
     v.run("liftChooseLanguage('"+lang+"')");
     assert.equal(v.run('liftLang'),lang);assert(!v.storage.has(sampleKey));
     assert.notEqual(v.run("liftText('Try the demo')"),'Try the demo');
+    assert.match(v.run('liftStart.title()'),/ProsperSeed/);
+    assert.notEqual(v.run('liftStart.title()'),'Welcome to ProsperSeed');
+    for(const phrase of ['Grow your business, one entry at a time.','Track sales, costs and profit in a sample shop. Your own records stay separate.']){
+      assert.notEqual(v.run('liftText('+JSON.stringify(phrase)+')'),phrase);
+    }
     assert.notEqual(v.run("liftText('Step 2 of 6')"),'Step 2 of 6');
     assert(!v.run("liftText('Step 2 of 6')").includes('@'));
     assert.notEqual(v.run("liftText('Finish setup')"),'Finish setup');
@@ -406,7 +433,7 @@ check('the separate balances editor preserves the profile and checks the date ag
 function resetChoice(v){
   const {run,q}=v;
   run("go('settings');liftRestart.open()");
-  assert.match(q('#main').innerHTML,/Restart LIFT/);
+  assert.match(q('#main').innerHTML,/Restart ProsperSeed/);
   assert.match(q('#modalbody').innerHTML,/Restart and keep records/);
   run('liftRestart.review()');
   const ack=q('#restart-ack'),erase=q('#restart-delete');
@@ -444,7 +471,7 @@ check('even from the demo a reset offers both valid, independent backups with co
   for(const [i,id] of ['live','demo'].entries()){
     v.q('#restart-copy-'+i).onclick();
     const file=JSON.parse(v.run('JSON.stringify(files['+i+'])'));
-    assert.equal(file.type,'application/json');assert.match(file.name,new RegExp('LIFT-'+id+'-'));
+    assert.equal(file.type,'application/json');assert.match(file.name,new RegExp('ProsperSeed-'+id+'-'));
     const payload=JSON.parse(file.text);
     assert.equal(payload.workspace,id);assert.equal(payload.version,1);assert.equal(payload.format,'LIFT-Business-Toolkit');
     assert.deepEqual(payload.data,JSON.parse(before.get(id==='live'?liveKey:sampleKey)));
@@ -491,7 +518,7 @@ check('blocked reads and failed deletions abort reset and preserve existing data
 check('profile and restart actions and warnings have all three local translations',()=>{
   const v=started();
   for(const key of ['Edit profile','Edit business profile','Edit demo profile','Edit opening balances','Save opening balances',
-    'Save business profile','Restart LIFT','Restart and keep records','Reset all LIFT data','Delete all LIFT data?',
+    'Save business profile','Restart ProsperSeed','Restart and keep records','Reset all ProsperSeed data','Delete all ProsperSeed data?',
     'Back up demo','Back up business','I understand this cannot be undone.','Delete all data and restart']){
     for(const language of ['kri','sw','tw'])assert.notEqual(v.run('liftText('+JSON.stringify(key)+',"'+language+'")'),key);
   }

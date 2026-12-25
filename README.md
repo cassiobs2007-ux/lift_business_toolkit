@@ -1,22 +1,30 @@
-# LIFT Business Toolkit 4.2
+# ProsperSeed 4.3
 
 An offline-first bookkeeping and learning app for small businesses. The original
 ledger, workspace keys, app address, manifest identity and v1 JSON envelope stay
 the same. Keep using the same browser or installed app. Nothing needs to be
 uploaded to use the toolkit.
 
-## Editing and restarting in 4.2
+## Moving from LIFT Business Toolkit to ProsperSeed
+
+This release brings the green seed logo to setup, navigation and the phone
+icon. The lessons and worksheets keep their LIFT attribution. The app uses
+the same on-device records and opens older JSON backups. New exports use
+ProsperSeed in their filenames. The internal backup format identifier stays
+`LIFT-Business-Toolkit` so earlier versions can still read them.
+
+## Editing and restarting
 
 - On **Overview**, tap **Edit profile** next to the business name, or open
   **Settings & data → Edit business profile**. Edit the name, business type,
   what you sell, country, currency label or goal. Changing the currency label
   leaves the amounts as entered. Use **Edit opening balances** separately to
   correct the opening date, stock or amounts. Demo edits affect only the demo.
-- Open **Settings & data → Restart LIFT**. **Restart and keep records**
+- Open **Settings & data → Restart ProsperSeed**. **Restart and keep records**
   reopens the welcome screen. Choose **Open my business** to resume. If
-  changes only exist in memory, LIFT shows the welcome screen in the same
+  changes only exist in memory, ProsperSeed shows the welcome screen in the same
   session. Export those changes before closing the app.
-- **Reset all LIFT data** opens a separate confirmation. Even from the demo
+- **Reset all ProsperSeed data** opens a separate confirmation. Even from the demo
   this option includes the real business in this browser. Download the
   backups you need and check that you have them. Tick the acknowledgement
   and select **Delete all data and restart** only to start fresh. This
@@ -58,9 +66,9 @@ up a second business or overwrite the first one.
 ## Updating an installed copy
 
 1. Export a JSON backup in **Settings & data**. Keep real business records private.
-2. Open LIFT online to let it fetch the update. If the old layout is still
+2. Open ProsperSeed online to let it fetch the update. If the old layout is still
    visible, finish any open entries, close the app and reopen it while connected.
-3. The header shows **v4.2**. Tap it for offline status and **Check for updates**.
+3. The header shows **v4.3**. Tap it for offline status and **Check for updates**.
    New files activate after the full shell downloads. An already open page
    keeps its current form and code until a reload. Choose **Apply update** when
    ready if the app offers it. Never clear site data to update the app.
@@ -83,7 +91,7 @@ up a second business or overwrite the first one.
   entries through today, even when the comparison has fewer days.
 - Try **Check cash count**. Count business cash, the bank balance and mobile
   money as of a chosen day. Differences never create adjustments. Save a note
-  and a follow-up step. A date appears in LIFT only. No push messages are sent.
+  and a follow-up step. A date appears in ProsperSeed only. No push messages are sent.
 - One product plan per month can be linked from Break-even or the review.
   Only units sold for that product count. Assign a realistic share of fixed
   costs and include variable costs besides inventory. With comparable records,

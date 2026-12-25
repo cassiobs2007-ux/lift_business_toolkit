@@ -46,12 +46,12 @@
     if(!window.liftUpdateReady)return;
     if(!storageOK||protectedSave){status('Export a backup before reloading. This session has unsaved changes.');return}
     if(get('dialog')?.open){status('Finish or close the open form first.');return}
-    if(confirm('Reload LIFT with the new files? Saved records stay on this device.'))window.location.reload();
+    if(confirm('Reload ProsperSeed with the new files? Saved records stay on this device.'))window.location.reload();
   };
   window.liftCheckUpdate=async()=>{
     if(checking)return;
     if(navigator.onLine===false){status('You’re offline. Reconnect to check for updates.');return}
-    if(!registration){status('Reconnect and reopen LIFT to complete offline setup.');return}
+    if(!registration){status('Reconnect and reopen ProsperSeed to complete offline setup.');return}
     checking=true;status('Checking for updates…',true);
     try{
       await registration.update();

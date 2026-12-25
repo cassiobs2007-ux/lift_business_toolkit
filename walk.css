@@ -41,9 +41,9 @@ html:not(:lang(en)) .demoBanner {flex-wrap:wrap}
 @media(max-width:1240px){.topbar .saveStatus{display:none}}
 @media(max-width:1010px){
  .topbar .crumb{display:none}
- .topbar .mobile-brand{display:inline;font-weight:780;color:var(--green)}
 }
 @media(max-width:805px) {
+ .topbar .mobile-brand{display:block;min-width:0;width:126px}
  .topbar .topRight,.topbar .topLeft{gap:5px}
  .topbar .context-btn,.topbar .workspaceSwitch{min-height:42px}
  #quick-nav button span {display:block;white-space:normal;line-height:1.12;overflow-wrap:anywhere;max-width:100%}
@@ -59,17 +59,23 @@ html:not(:lang(en)) .demoBanner {flex-wrap:wrap}
  .topbar {gap:3px;flex-wrap:nowrap}
  .topbar .lift-version {padding-inline:4px;font-size:.74rem}
 }
+@media(max-width:520px){
+ .topbar .mobile-brand{width:30px;flex:none}
+ .topbar .mobile-brand .ps-wordmark{display:none}
+ .topbar .mobile-brand .ps-mark{display:block;width:30px;height:30px}
+}
 @media(max-width:480px){
- .topbar .mobile-brand{display:none}
  .topbar .topRight {gap:2px}
  .topbar #language-open {font-size:.8rem}
  #walk-open {font-size:.82rem}
  .topbar .topLeft{flex:0 1 auto}
  .walk-card {padding-inline:17px}
 }
-@media(max-width:380px){
+@media(max-width:420px){
  .topbar #language-open span{display:none}
  .topbar #language-open {width:42px}
+}
+@media(max-width:380px){
  .topbar .topLeft {gap:1px}
  .topbar .topRight #walk-open{padding-inline:7px}
  #quick-nav button{font-size:.67rem}

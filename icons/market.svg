@@ -47,8 +47,8 @@
   <use xlink:href="#bottle" x="194" y="163"/>
   <use xlink:href="#bottle" x="215" y="163"/>
   <use xlink:href="#bottle" x="236" y="163"/>
-  <rect x="280" y="154" width="73" height="48" rx="4" fill="#27795a"/>
-  <path d="M297 191v-21l9-7v21zm14 4v-28l10-8v29zm15-6v-17l10-8v17z" fill="#c2edb3"/>
+  <rect x="280" y="154" width="73" height="48" rx="4" fill="#0d4137"/>
+  <image x="295.5" y="157" width="42" height="42" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAABDlBMVEUIQDQHPzMJQjQEOzIANjEANCwMQzglWkQ4cUdFeFVTjlAQRTmFuW2m2Xy564XC9YnJ+4y16IMUSTvF+Iq+8IeVyXVnnWBpqVMyaEdyp2SEyFud4WWZ3WN3ulcnYT8qYkKaz3eV2WOO0WCQ1GEALiqe0ngWSjsiWz298YdBeE+MwXElV0dGb2Q4aFRjhny1xbzk6+L+/vvZ4tkyXVaKtIPS9K3b+7Lg/ras0ZZXhmQAMSYbTkMBOS3j/7htjIL2+O7z9uxUeW4AJR7O8KvK7Kn3+e95pHj5+/F3lYvBz8alzJKy2Jucsqns8eiUrKLU3dXF0sm9y8SdxI2twLe+46CDn5QAKiNzjoeVvYlFbmMN67CpAAACn0lEQVRIx72Va1faQBCGd3eyG0IUCBdBjRcu0gtQWWoChCBRxKBIbW2t7f//I91Eg/WcbKQ9p51vnMyz774zswxCMYHRHwb+y+8Yx33CIiRgPBARGEuUiYi1jRACChWBY24bAxCglKkpLa0x/OIgHEeJH1TXNjYz2WzOyEPc4fgFQQDSm4VCMZMxiiWQXpxEFgnoG7miYWQEUNiiMttYCQKJz5iUckF2GCoQWWHS5XK6goAQZTvKNwrbcgG0s2ua5t4+wEHx6XQje8jko6KUq7VazazvN7YKoYBhFI6aIG0cUVJmrV6vmXtKKWuIbFHTDR2SGg3lXUHUa2+OMiK78Lb0TpEbDgFWrppmtZrazGWN0lYFFNkgRU3DcJAu7+1U3m+ndNpQ2GtzR5AYn1a7A5DvaJqKKUomCGUfjru891E/sey+bQ2GONEycdo9znl35A7GVhD2eNBy5QRzTjmfePzsfDiehoA17V+0pBqMnvHZZMZ7jF72LSsiBtI+Q7PLJ/6EH7vuSiEghpRJLjTnni+AKxehwTNhX8teg3slBPyZ77UAmouxtdKQuIBRV2QHEjcOA3KysmF3YgtFoOWFgD/jc4cQOrQjQKPxwGj5CAjiE3ZZIyIkCiJu+SMgbvW55eqNqLiSF8qcG+49ER5fdlxQw0rZC4Ilc9QOqhQRtzqGgR304VLSB1HXL78TpxTuQheqQmSj2vGfbAc2vlK4tkMBkjR8k5XvKzf/zZ7aCx2ThPG+F+MXKXzXRP5UdZMfxJw/lmrCH85/2PZFhb7y5JyfPe57s5m/1Ct2f9GSVuj5Uej3S6HCH9CFdUmU15cPw85ofsuP83cnKsVrLSsGDmo3VZUCW3NNE4YojvsLS9jfIpmgdTZh8l799wD6L/ELnIR0RI1LjT8AAAAASUVORK5CYII="/>
   <path d="M99 222h294v89H99Z" fill="#36926a"/>
   <path d="M109 228h273v74H109z" fill="#23795b"/>
   <path d="M126 230v72m27-72v72m27-72v72m27-72v72m27-72v72m27-72v72m27-72v72m27-72v72m27-72v72m27-72v72" stroke="#1a684e" stroke-width="4"/>

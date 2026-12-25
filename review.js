@@ -511,7 +511,7 @@ function rvExport(){
     lines.push([],['Review',t.reflection],['Next step',t.action],['Due',t.due],['Status',t.action?t.done?'Done':'Open':'']);
     if(t.counted!==null)lines.push(['Cash counted',t.counted,t.asOf],['Count minus recorded cash',rvCashGap(w,month,t)]);
   }
-  csvDownload('LIFT-review-'+month+'.csv',lines);
+  csvDownload('ProsperSeed-review-'+month+'.csv',lines);
 }
 function rvView(){
   const range=rvRange(w,month),r=rvRecord(w,month);

@@ -96,7 +96,7 @@ function liftTranslate(root,force=false){
 function liftLocalize(force=false){
   if(!document.documentElement)return;
   document.documentElement.lang=liftLang;
-  document.title=liftStart.active()?liftStart.title():liftText(names[page])+' · LIFT '+liftText('Business Toolkit');
+  document.title=liftStart.active()?liftStart.title():liftText(names[page])+' · ProsperSeed';
   liftTranslate(document.body,force);
 }
 function liftWatch(){
@@ -154,7 +154,7 @@ Review|Rivyu|Tathmini|Hwehwɛ
 Coach|Koch|Mshauri|Afotu
 App version and updates|Vɔshɔn ɛn ɔpdet|Toleo na masasisho|Nea ɛwɔ hɔ ne nsakrae
 App version ~|Ap vɔshɔn @1|Toleo la programu @1|App no fa @1
-LIFT version ~|LIFT vɔshɔn @1|LIFT toleo la @1|LIFT fa @1
+ProsperSeed version ~|ProsperSeed vɔshɔn @1|ProsperSeed toleo la @1|ProsperSeed fa @1
 Saved on this device|Sɛv pan dis divays|Imehifadhiwa hapa|Yɛde asie wɔ ha
 Session only|Dis tɛm nɔmɔ|Kipindi hiki tu|Saa bere yi nko
 Save conflict|Sɛv prɔblɛm|Mgongano wa rekodi|Nsɛm no nhyia
@@ -903,7 +903,7 @@ Are customers still asking for these products?|Kɔstɔma dɛn stil de aks fɔ d�
 Check current cash, supplier lead time and demand before ordering.|Chɛk kash, aw lɔng saplaya de tek ɛn wetin pipul want bifo yu bay.|Kagua pesa, muda wa kuleta bidhaa na mahitaji kabla ya kuagiza.|Hwɛ sika, bere a nneɛma de bɛba ne nea adetɔfo hia ansa na woatɔ.
 Which stage of the funnel is weakest?|Us pat na di wikɛst?|Hatua gani ina udhaifu mkubwa?|Ɔfã bɛn na ɛyɛ mmerɛw paa?
 Could you test a different channel or message with a small budget?|Yu kin tray ɔda ples ɔ mɛsej wit smɔl mɔni?|Unaweza kujaribu njia au ujumbe mwingine kwa pesa kidogo?|Wubetumi de sika kakra asɔ ɔkwan anaa nkra foforo ahwɛ anaa?
-To install LIFT, use your browser’s Install app or Add to Home Screen option. Wait for the ready message, then test in airplane mode. Keep a separate backup of your records.|Yuz Install app ɔ Add to Home Screen fɔ put LIFT pan yu fon. Wet mek i rɛdi, dɔn tray na airplane mode. Kip wan kɔpi fɔ yu rɛkɔd.|Chagua Install app au Add to Home Screen. Subiri ujumbe wa utayari, kisha jaribu katika hali ya ndege. Hifadhi nakala tofauti ya rekodi zako.|Paw Install app anaa Add to Home Screen. Twɛn nkra sɛ ɛyɛ krado na sɔ hwɛ wɔ airplane mode mu. Fa wo nkyerɛwee bi sie baabi foforo.
+To install ProsperSeed, use your browser’s Install app or Add to Home Screen option. Wait for the ready message, then test in airplane mode. Keep a separate backup of your records.|Yuz Install app ɔ Add to Home Screen fɔ put ProsperSeed pan yu fon. Wet mek i rɛdi, dɔn tray na airplane mode. Kip wan kɔpi fɔ yu rɛkɔd.|Chagua Install app au Add to Home Screen. Subiri ujumbe wa utayari, kisha jaribu katika hali ya ndege. Hifadhi nakala tofauti ya rekodi zako.|Paw Install app anaa Add to Home Screen. Twɛn nkra sɛ ɛyɛ krado na sɔ hwɛ wɔ airplane mode mu. Fa wo nkyerɛwee bi sie baabi foforo.
 A JSON backup includes this workspace’s records, goals, reviews, worksheets, plans and calculator settings. Export regularly and before changing devices.|JSON kɔpi gɛt yu rɛkɔd, tagɛt, rivyu, wok pepa, plan ɛn kalkyuleta sɛtin. Sɛv ɔftin ɛn bifo yu chenj fon.|Nakala ya JSON ina rekodi, malengo, tathmini, mazoezi, mipango na mipangilio ya vikokotoo. Hifadhi mara kwa mara na kabla ya kubadili kifaa.|JSON no kura nkyerɛwee, botae, nhwehwɛmu, dwumadi, nhyehyɛe ne akontaabu. Fa bi sie daa ne ansa na woasesa afiri.
 Only enter ordinary business details. Keep card numbers and banking passwords out of descriptions.|Put biznɛs ditel nɔmɔ. Nɔ rayt kad nɔmba ɔ bank paswɔd.|Andika maelezo ya biashara pekee. Usiweke namba za kadi au nywila za benki.|Kyerɛw adwuma ho nsɛm nkutoo. Nkyerɛw kaad nɔma anaa sikakorabea ahintasɛm.
 Your browser saves records locally without encryption. People using the same browser profile may see them. Clearing browser or app data, changing browsers, reinstalling, or changing the app address may disconnect your records. Keep a backup and use the same installation.|Yu brawza sɛv rɛkɔd ya witawt sikrit kod. Ɔda pɔsin we yuz am kin si dɛn. If yu klin data, chenj brawza ɔ adrɛs ɔ put di ap bak, yu kin lɔs dɛn. Kip kɔpi ɛn yuz di sem ap.|Kivinjari huhifadhi rekodi hapa bila usimbaji fiche. Watumiaji wa wasifu huohuo wanaweza kuziona. Kufuta data, kubadili kivinjari au anwani au kusakinisha upya kunaweza kuzuia kuzifikia. Hifadhi nakala na utumie programu ileile.|Brawsa no de nsɛm no sie ha a ɛmfa ahintasɛm nkata so. Wɔn a wɔde di dwuma nso betumi ahu. Sɛ wopopa data, sesa brawsa, sesa adrɛs anaa san hyɛ app no a, ebia worenhu bio. Fa bi sie na fa app koro no ara di dwuma.
