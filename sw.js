@@ -2,10 +2,11 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'lift-toolkit-shell:' + SCOPE + ':';
-const RELEASE = '4.0';
+const RELEASE = '4.1';
 const CACHE = PREFIX + RELEASE;
 const ASSETS = [
   'index.html', 'manifest.json', 'pwa.js', 'coach.js', 'review.js', 'workshops.js', 'review.css', 'walk.css', 'language.js', 'walk.js',
+  'setup.js', 'setup.css', 'icons/market.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ].map(path => new URL(path, SCOPE).href);
 const INDEX = ASSETS[0];
@@ -50,16 +51,19 @@ self.addEventListener('fetch', event => {
 });
 // Generated from the release bytes. Refresh these after editing an asset.
 const SHELL_HASHES = {
-  "index.html": "sha256-/wpgP0XsZZJ6u1CnsD05tMdlIq23Bykw5pAtH0tWV1A=",
+  "index.html": "sha256-o2Q/sqyyX2VDaBAPfP8HCluAMMG5UlckBlXIRwaf3Jk=",
   "manifest.json": "sha256-lJOmn0MJa0EkcNycUFzmrSFPI+NWf+pqE7p/X2qXGjo=",
   "pwa.js": "sha256-N4R5wj7gYKQN3eD/pRvb87Lr0wtW/2PqI1Y7sBg9QlU=",
-  "coach.js": "sha256-sbRQCmDWyRIcwp380PR8Lb6BKkGvMueRcI8fVTEqMXc=",
+  "coach.js": "sha256-czYtaUcavOsnTJ1hjR+CxjC6zIP1sApSRrcx2u39tmA=",
   "review.js": "sha256-IomFDzvY8Wn3uLcTQFSW8obtNJ1F+p3AfiB3BhLiIpE=",
   "workshops.js": "sha256-q9TMtaxfRlwrZkfS30px/tPgjJak4Hmkm2FWsL+V8+U=",
   "review.css": "sha256-e2cTEnPN9FILwTw760ELN8Zv9skna3TJifYhd3Bc/Kw=",
   "walk.css": "sha256-zlM6x8O2zVNuUgardIJFl8M0KPeWOhj2JwlZMZOP7U4=",
-  "language.js": "sha256-OncG1GeEB/6mltXtZqiDEHndUVdCUjJTpIgFjzXlh14=",
+  "language.js": "sha256-6og69xbkPS2hjw/kCx99gXJxI2sgWfi/PBRI5qiakBM=",
   "walk.js": "sha256-/T40dOrqKZvo3TW3q/4VNz5fBT1NEMvrWgCp77trwe4=",
+  "setup.js": "sha256-DWM0jCTs1qjaSdY79HVXVuAHERTFjlvHUKCXm4jxMgE=",
+  "setup.css": "sha256-In1xX0RuaL6X7309/WCJTOoWOPAP4AAO8A/u6iZyl5o=",
+  "icons/market.svg": "sha256-TE4f76reas/zfOjQRknk3Y3SZUW2zTVHBL9GcaAz85c=",
   "icons/icon-192.png": "sha256-g3K4igQ5g6ar4mepY1taOw0wsXBvI8qgpoU4skAzpMY=",
   "icons/icon-512.png": "sha256-9ZBCLMHCDKI9CiRTRMuaahLhQdURKdv9pBHmoE+21sU=",
   "icons/maskable-512.png": "sha256-9ZBCLMHCDKI9CiRTRMuaahLhQdURKdv9pBHmoE+21sU=",

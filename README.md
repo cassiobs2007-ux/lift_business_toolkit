@@ -1,9 +1,24 @@
-# LIFT Business Toolkit 4.0
+# LIFT Business Toolkit 4.1
 
 An offline-first bookkeeping and learning app for small businesses. The original
 ledger, workspace keys, app address, manifest identity and v1 JSON envelope stay
 the same. Keep using the same browser or installed app. Nothing needs to be
 uploaded to use the toolkit.
+
+## First launch in 4.1
+
+New visitors choose **Set up my business** or **Try the demo**. The setup
+questions are available in all four languages. Business details stay in
+memory until the final review is confirmed. Closing the page before that
+discards the draft. An empty opening cash field means zero. Income, costs,
+goals and sample records are never copied from the demo.
+
+A saved business opens in the last workspace used. Older demo-only visitors
+see the choice once because previous versions started the demo automatically.
+After an explicit demo choice the app remembers it. Open the app with
+`#welcome` at the end of the URL to see the choices again in a new tab.
+If business data already exists, the first option opens it. It cannot set
+up a second business or overwrite the first one.
 
 ## Guided help and language in version 4
 
@@ -26,7 +41,7 @@ uploaded to use the toolkit.
 1. Export a JSON backup in **Settings & data**. Keep real business records private.
 2. Open LIFT online to let it fetch the update. If the old layout is still
    visible, finish any open entries, close the app and reopen it while connected.
-3. The header shows **v4.0**. Tap it for offline status and **Check for updates**.
+3. The header shows **v4.1**. Tap it for offline status and **Check for updates**.
    New files activate after the full shell downloads. An already open page
    keeps its current form and code until a reload. Choose **Apply update** when
    ready if the app offers it. Never clear site data to update the app.

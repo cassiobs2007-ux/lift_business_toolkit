@@ -56,10 +56,12 @@ function liftChooseLanguage(k){
   liftLang=k;
   let saved=true;
   try{localStorage.setItem(liftLangKey,k)}catch{saved=false}
-  $('#lang-name').textContent=liftLanguageNames[k];
+  for(const id of ['#lang-name','#first-current']){
+    const label=$(id);if(label)label.textContent=liftLanguageNames[k];
+  }
   liftLocalize(true);
   if(!saved)toast(liftText('Language set for this session only.'));
-  $('#language-open').focus({preventScroll:true});
+  $(liftStart.active()?'#first-language':'#language-open').focus({preventScroll:true});
 }
 // Weak references allow discarded calculator, ledger and form nodes to be collected.
 // Keeping the original text per node also makes switching reversible in place.
@@ -94,7 +96,7 @@ function liftTranslate(root,force=false){
 function liftLocalize(force=false){
   if(!document.documentElement)return;
   document.documentElement.lang=liftLang;
-  document.title=liftText(names[page])+' · LIFT '+liftText('Business Toolkit');
+  document.title=liftStart.active()?liftStart.title():liftText(names[page])+' · LIFT '+liftText('Business Toolkit');
   liftTranslate(document.body,force);
 }
 function liftWatch(){

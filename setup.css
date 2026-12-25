@@ -1,0 +1,139 @@
+/* Styles are scoped to the first visit. A hidden app must stay hidden even
+   when the mobile layout would normally display the bottom shortcuts. */
+#shell[hidden],#intro[hidden],#intro [hidden],.skip[hidden] {display:none!important}
+#intro {
+  min-height:100vh;min-height:100dvh;background:#f5f8f4;color:var(--ink);
+  padding:calc(18px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  display:flex;flex-direction:column;overflow-wrap:anywhere
+}
+.ls-head {width:min(100%,1080px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ls-brand,.ls-device,#first-language,.ls-path,.ls-go,.ls-meta,.ls-meta button {display:flex;align-items:center}
+.ls-brand {color:#0c4637;gap:10px}
+.ls-brand .mark {width:39px;height:39px;border-radius:11px}
+.ls-brand .mark svg {width:25px;height:25px}
+.ls-brand strong {font-weight:800;letter-spacing:-.066em;font-size:1.54rem}
+.ls-brand small {font-weight:590;font-size:.78rem;color:#5f746d}
+#first-language {min-height:44px;gap:8px;padding:7px 13px;color:var(--green);font-size:.9rem;font-weight:650;background:white;border:1px solid #d5e1d9;border-radius:12px}
+#first-language svg:first-child {width:18px;height:18px}
+#first-language svg:last-child {transform:rotate(90deg)}
+#first-language:hover,.ls-check button:hover,.ls-choice:hover {background:#f3f9f4}
+.ls-body {flex:1;display:flex;flex-direction:column;padding:clamp(28px,5svh,68px) 0 clamp(36px,9svh,112px)}
+.ls-welcome,.ls-box {
+  width:min(100%,954px);margin:auto;background:#fff;border:1px solid #dce6de;
+  border-radius:26px;box-shadow:0 14px 52px -32px #163c2b42,0 3px 10px -8px #26503f25
+}
+.ls-welcome {display:grid;grid-template-columns:46fr 54fr;overflow:hidden}
+.ls-scene {
+  display:grid;place-items:center;min-width:0;min-height:450px;position:relative;
+  background:linear-gradient(147deg,#dcefe3 0%,#e8f2dd 82%);
+}
+.ls-scene img {width:100%;height:auto;display:block;position:relative}
+.ls-copy {padding:clamp(26px,4.6vw,58px);min-width:0;align-self:center}
+#intro h1 {color:var(--dark);line-height:1.12;letter-spacing:-.044em;outline:none}
+.ls-copy h1 {font-size:clamp(2rem,3.3vw,2.75rem);font-weight:720}
+.ls-sub {margin-top:14px;font-size:1.08rem;line-height:1.48;color:#445d54;max-width:33ch}
+.ls-paths {display:grid;gap:12px;margin:30px 0 15px}
+.ls-path,.ls-go {
+  background:#fff;border:1px solid #becfc6;border-radius:13px;width:100%;
+  color:var(--green);font-weight:680;text-align:left;padding:15px 18px;min-height:58px;gap:14px;line-height:1.32;
+}
+.ls-path span {flex:1}
+.ls-path>svg {flex:none;width:23px;height:23px}
+.ls-path>svg:last-child {width:18px;height:18px}
+.ls-path:hover {background:#f5faf5;border-color:var(--green)}
+.ls-main,.ls-go {background:var(--green);border-color:var(--green);color:white}
+.ls-main:hover,.ls-go:hover {background:var(--dark);border-color:var(--dark)}
+.ls-go {min-height:52px;margin-top:25px;justify-content:center;text-align:center;gap:8px}
+.ls-go svg {flex:none}
+.ls-note {color:#566d63;font-size:.91rem;line-height:1.45;margin:0}
+.ls-device {font-size:.84rem;color:#526b60;margin:25px 0 0;border-top:1px solid #e5ebe6;padding-top:17px;gap:8px}
+.ls-device svg {flex:none}
+.ls-box {width:min(100%,540px);padding:23px 36px 33px}
+.ls-meta {justify-content:space-between;gap:8px;font-size:.88rem;color:var(--muted);font-weight:600}
+.ls-meta button {min-height:44px;gap:5px;margin-left:-8px;color:var(--green);font-weight:680}
+.ls-meta button:hover,.ls-check button:hover .ls-edit {text-decoration:underline}
+.ls-meta svg {transform:rotate(180deg);flex:none}
+.ls-track {display:flex;gap:5px;margin:7px 0 26px}
+.ls-track i {height:5px;border-radius:6px;flex:1;background:#e3ece5}
+.ls-track .ls-filled {background:#268458}
+#ls-question {font-size:clamp(1.65rem,3vw,2.05rem);margin-bottom:24px;text-wrap:balance}
+#ls-form {margin:0;min-width:0}
+#ls-form .ls-field {gap:7px;margin:18px 0 0;font-weight:650;color:#2c4a3e}
+#ls-form .ls-field:first-child {margin-top:0}
+#ls-form .ls-field + .ls-note {margin-top:9px}
+#ls-form .ls-field :is(input,select) {
+  border-radius:11px;min-height:49px;font-size:1rem;padding:11px 13px;font-weight:470;color:var(--ink);background-color:white
+}
+#ls-form .ls-field input::placeholder {color:#6a7e75;opacity:1}
+#ls-form .ls-field select {padding-right:36px}
+#ls-form .ls-field input[type=date] {display:block;max-width:100%;min-width:0;width:100%;appearance:none}
+.ls-money {position:relative;display:block}
+.ls-money b {position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:.87rem;font-weight:680;color:var(--green);pointer-events:none}
+#ls-form .ls-money input {padding-left:62px}
+#ls-other {margin-top:18px}
+.ls-choices {display:grid;gap:10px}
+#ls-form .ls-choice {
+  display:flex;flex-direction:row;align-items:center;gap:14px;padding:14px 17px;border-radius:13px;
+  min-height:54px;border:1px solid #d1dfd5;cursor:pointer;font-size:1rem;color:var(--ink);line-height:1.36
+}
+.ls-choice input {flex:none;margin:0;width:19px;height:19px}
+.ls-choice strong {display:block;font-weight:660;letter-spacing:-.01em}
+.ls-choice small {display:block;margin-top:3px;font-size:.89rem;font-weight:440;line-height:1.38}
+#ls-form .ls-choice:has(input:checked) {border-color:var(--green);background:#eef7ef;box-shadow:inset 0 0 0 .5px var(--green);color:var(--dark)}
+#ls-form details {padding:0;border-color:var(--line);margin:18px 0 0}
+#ls-form details+details {margin-top:0}
+#ls-form summary {padding:13px 0;min-height:46px;font-size:.93rem}
+.ls-group {padding:3px 0 20px}
+.ls-check {display:grid}
+.ls-check button {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 4px;text-align:left;min-height:60px;border-bottom:1px solid var(--line)}
+.ls-check button:first-child {padding-top:0}
+.ls-edit {font-size:.87rem;color:var(--green);font-weight:650;flex:none}
+.ls-check button>span:first-child {min-width:0}
+.ls-check b,.ls-check small {display:block}
+.ls-check b {font-weight:630;line-height:1.36;margin-top:2px}
+.ls-check b>span {display:block}
+.ls-check b>span + span,.ls-check b>small {margin-top:3px;font-size:.88rem;font-weight:480;color:var(--muted)}
+#ls-issue {color:#8c371a;background:#fff1e9;border-radius:9px;margin-top:15px;padding:11px 14px;font-weight:550;font-size:.93rem}
+#ls-form [aria-invalid=true] {border-color:#b64b24}
+@media(max-width:760px){
+  #intro {padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .ls-head {max-width:505px}
+  .ls-brand {gap:8px}
+  .ls-brand .mark {height:34px;width:34px;border-radius:10px}
+  .ls-brand strong {font-size:1.32rem}
+  .ls-brand small {font-size:.73rem}
+  .ls-body {padding:22px 0}
+  .ls-welcome,.ls-box {width:min(100%,505px);border-radius:21px}
+  .ls-welcome {grid-template-columns:1fr}
+  .ls-scene {min-height:0;height:clamp(140px,25svh,224px)}
+  .ls-scene img {height:100%;position:absolute;object-fit:contain}
+  .ls-copy {padding:24px}
+  .ls-copy h1 {font-size:clamp(1.8rem,7.8vw,2.1rem)}
+  .ls-sub {font-size:1rem;margin-top:10px}
+  .ls-paths {gap:10px;margin:22px 0 12px}
+  .ls-path,.ls-go {min-height:54px;font-size:1rem;padding:13px 15px}
+  .ls-box {margin:0 auto;padding:12px 22px 24px}
+  .ls-device {padding-top:14px;margin-top:19px}
+  #ls-form .ls-choice {padding:13px 14px}
+  .ls-track {margin-bottom:22px}
+  #ls-question {margin-bottom:20px}
+}
+@media(max-width:370px),(max-height:690px) and (max-width:760px){
+  .ls-scene {height:clamp(104px,21svh,145px)}
+  .ls-body {padding:14px 0}
+  .ls-copy {padding:18px}
+  .ls-note,.ls-device {font-size:.83rem}
+  .ls-device {margin-top:12px;padding-top:10px}
+  .ls-sub {margin-top:6px;font-size:.95rem}
+  .ls-paths {margin-top:16px}
+  .ls-box {padding:8px 16px 18px}
+  .ls-track {margin:4px 0 18px}
+  #first-language {padding:7px 10px;font-size:.85rem;gap:5px}
+  .ls-brand small {display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+  .ls-scene {display:none}
+  .ls-welcome {display:block;max-width:510px}
+  .ls-body {padding-block:12px}
+}
+
